@@ -42,7 +42,8 @@
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var want = Math.max(36, Math.min(150, Math.round(W * H / 9000)));
+    var want = W < 600 ? Math.max(18, Math.round(W * H / 15000))   // на телефоні снігу менше, щоб не заважав читати
+      : Math.max(36, Math.min(150, Math.round(W * H / 9000)));
     while (flakes.length < want) flakes.push(makeFlake(false));
     flakes.length = want;
   }

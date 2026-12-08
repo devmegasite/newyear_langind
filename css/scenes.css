@@ -214,3 +214,37 @@
   .mg-gifts .hero h1{font-size:clamp(42px,min(calc(14px + 5.4vw),11.5vh),104px)}
   .mg-gifts .hero__art{height:clamp(340px,min(42vw,68vh),640px)}
 }
+
+/* ---- Сумісність: «+» намальований (точно по центру), адаптив ---- */
+.mg-gifts .combo__item+.combo__item::before{content:"";background:linear-gradient(#fff,#fff) center/44% 2px no-repeat,linear-gradient(#fff,#fff) center/2px 44% no-repeat,var(--link-color)}
+@media (hover:none){
+  .mg-gifts .combo__tile:hover{translate:none}
+  .mg-gifts .combo__tile:not([aria-pressed="true"]):hover{border-color:rgba(255,255,255,.14);box-shadow:none}
+}
+@media (max-width:900px){
+  /* сітка 2×2: один «+» у центрі замість трьох */
+  .mg-gifts .combo__list{position:relative;gap:18px}
+  .mg-gifts .combo__item+.combo__item::before{display:none}
+  .mg-gifts .combo__list::before{content:"";position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:40px;aspect-ratio:1;border-radius:50%;box-shadow:0 6px 20px rgba(253,0,55,.5);
+    background:linear-gradient(#fff,#fff) center/44% 2px no-repeat,linear-gradient(#fff,#fff) center/2px 44% no-repeat,var(--link-color)}
+}
+@media (max-width:560px){
+  /* телефон: чотири рядки, «+» між ними */
+  .mg-gifts .combo__list{grid-template-columns:1fr;gap:22px}
+  .mg-gifts .combo__list::before{display:none}
+  .mg-gifts .combo__item+.combo__item::before{display:block;left:50%;top:-11px;width:28px}
+  .mg-gifts .combo__tile{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;justify-items:start;padding:16px 46px 16px 16px;text-align:left}
+  .mg-gifts .combo__icon{grid-row:1/3;width:56px;margin:0}
+  .mg-gifts .combo__tag{align-self:end;margin:0}
+  .mg-gifts .combo__value{align-self:start;margin-top:4px;font-size:22px}
+}
+
+/* ---- телефон і планшет: прибираємо декор, що лягає на текст ---- */
+@media (max-width:900px){
+  .mg-gifts .combo__orbits,.mg-gifts .faq__orbits,.mg-gifts .request__orbits{display:none}
+  .mg-gifts .hero__orbits{opacity:.22}
+  .mg-gifts .hero__year,.mg-gifts .snow-toggle{display:none}
+}
+@media (max-width:560px){
+  .mg-gifts .hero__orbits,.mg-gifts .hero__lights{display:none}
+}
