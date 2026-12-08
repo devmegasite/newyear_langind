@@ -1,0 +1,209 @@
+/* Megasite Business Gifts 2027 — фони секцій, рухомий рядок, кейси.
+   Мотиви з megasite.ua: планета з точковими орбітами, рухомий рядок, червоні акценти в заголовках, фото-фон форми. */
+
+.mg-gifts .accent{color:var(--link-color)}
+.mg-gifts .section{position:relative;overflow:clip}
+.mg-gifts .section>.container{position:relative;z-index:1}
+
+/* зернистість поверх усієї сторінки, щоб темні площини не були «плоскими» */
+.mg-gifts::before{content:"";position:fixed;inset:0;z-index:14;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* точкові орбіти (спільний примітив) */
+.mg-gifts .hero__orbits,.mg-gifts .faq__orbits,.mg-gifts .combo__orbits{position:absolute;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.5px) 0 0/8px 8px;
+  -webkit-mask-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 6.5%,#000 6.8% 8.6%,transparent 8.9% 12.5%),radial-gradient(circle at 50% 50%,transparent 16%,#000 30%,transparent 70%);
+  mask-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 6.5%,#000 6.8% 8.6%,transparent 8.9% 12.5%),radial-gradient(circle at 50% 50%,transparent 16%,#000 30%,transparent 70%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  animation:mg-orbit 240s linear infinite}
+@keyframes mg-orbit{to{rotate:360deg}}
+
+/* ---------- Перший екран ---------- */
+.mg-gifts .hero{min-height:min(100vh,980px);display:flex;align-items:center;
+  background:
+    radial-gradient(48% 60% at 76% 58%,rgba(253,0,55,.26),transparent 72%),
+    radial-gradient(30% 36% at 70% 62%,rgba(255,215,161,.2),transparent 70%),
+    radial-gradient(60% 50% at 0% 0%,rgba(253,0,55,.1),transparent 70%),
+    linear-gradient(180deg,#090909,#111 78%)}
+.mg-gifts .hero>.container{width:100%}
+.mg-gifts .hero__row{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.mg-gifts .hero h1{font-size:clamp(42px,calc(14px + 5.4vw),104px);line-height:1;letter-spacing:-.025em}
+.mg-gifts .hero__text{font-size:clamp(17px,calc(15px + .55vw),24px);max-width:32em}
+.mg-gifts .hero__orbits{width:max(110vw,1100px);left:72%;top:60%;translate:-50% -50%;opacity:.5}
+.mg-gifts .hero__year{position:absolute;left:-1.5vw;bottom:-7vw;font-weight:700;font-size:34vw;line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;user-select:none;
+  translate:calc(var(--px,0)*-18px) calc(var(--py,0)*-10px);transition:translate .9s ease-out}
+/* «планета» з підсвіченим горизонтом — відсилка до глобуса на головній */
+.mg-gifts .hero__planet{position:absolute;left:-38%;right:-38%;top:70%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 0%,#2a1016 0,#140c0e 16%,#0a0a0a 42%);
+  box-shadow:0 -1px 0 rgba(255,215,161,.55),0 -6px 30px rgba(255,160,120,.35),0 -30px 120px rgba(253,0,55,.38),inset 0 30px 70px -30px rgba(255,215,161,.28)}
+.mg-gifts .hero__planet::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:.5;
+  background:radial-gradient(circle,rgba(255,200,140,.9) 0 1px,transparent 1.6px) 0 0/14px 14px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 0,transparent 34%);mask-image:radial-gradient(circle at 50% 0%,#000 0,transparent 34%)}
+.mg-gifts .hero__glow{top:46%}
+.mg-gifts .hero__art{height:clamp(300px,36vw,520px)}
+
+/* ---------- Рухомий рядок ---------- */
+.mg-gifts .marquee{position:relative;z-index:2;overflow:hidden;background:#1d1d1d;border-block:1px solid rgba(255,255,255,.08);padding:clamp(14px,1.6vw,24px) 0}
+.mg-gifts .marquee__track{display:flex;align-items:center;gap:clamp(18px,2vw,34px);width:max-content;white-space:nowrap;font-weight:500;font-size:clamp(22px,2.6vw,44px);line-height:1;text-transform:uppercase;animation:mg-marquee 60s linear infinite}
+.mg-gifts .marquee__track b{color:var(--link-color);font-weight:500;font-size:.7em}
+.mg-gifts .marquee__accent{color:var(--link-color)}
+.mg-gifts .marquee:hover .marquee__track{animation-play-state:paused}
+@keyframes mg-marquee{to{translate:-50% 0}}
+
+/* ---------- Подарунки: сцена з прожекторами ---------- */
+.mg-gifts .gifts{background:
+    conic-gradient(from 168deg at 22% -8%,transparent 0 3deg,rgba(255,215,161,.09) 9deg,transparent 18deg),
+    conic-gradient(from 170deg at 78% -8%,transparent 0 6deg,rgba(253,0,55,.13) 12deg,transparent 22deg),
+    radial-gradient(70% 46% at 50% 0%,rgba(253,0,55,.16),transparent 72%),
+    radial-gradient(60% 40% at 50% 104%,rgba(255,215,161,.08),transparent 70%),
+    #111}
+.mg-gifts .gifts::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(circle,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 20%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent 20%,#000 70%,transparent)}
+.mg-gifts .gift{background:linear-gradient(180deg,rgba(38,30,31,.92),rgba(22,22,22,.94));backdrop-filter:blur(4px)}
+.mg-gifts .gift::before{content:"";position:absolute;left:0;right:0;top:0;height:55%;pointer-events:none;
+  background:radial-gradient(70% 80% at 50% 78%,rgba(255,215,161,.14),transparent 70%)}
+.mg-gifts .gift__num{position:absolute;left:0;top:0;z-index:2;padding:9px 12px;background:var(--link-color);color:#fff;font-weight:600;font-size:14px;line-height:1;letter-spacing:.04em;pointer-events:none}
+.mg-gifts .gift__num::after{content:".";}
+.mg-gifts .gift__art{padding-top:6px}
+
+/* ---------- Сумісність: плитки подарунків, які складаються в набір ---------- */
+.mg-gifts .combo{border-top:0;text-align:center;
+  background:
+    radial-gradient(56% 62% at 50% 66%,rgba(253,0,55,.34),transparent 72%),
+    radial-gradient(34% 36% at 50% 72%,rgba(255,215,161,.14),transparent 70%),
+    linear-gradient(180deg,#111 0%,#190a0e 55%,#111 100%)}
+.mg-gifts .combo__orbits{width:max(90vw,900px);left:50%;top:66%;translate:-50% -50%;opacity:.4}
+.mg-gifts .combo__head{max-width:880px;margin:0 auto}
+.mg-gifts .combo__head p{margin:18px auto 0;max-width:42em;color:rgba(255,255,255,.82)}
+.mg-gifts .combo__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.4vw,56px);margin:clamp(32px,4.5vw,64px) 0 clamp(28px,3.5vw,48px)}
+.mg-gifts .combo__item{position:relative;display:flex}
+/* «+» між подарунками */
+.mg-gifts .combo__item+.combo__item::before{content:"+";position:absolute;z-index:2;top:50%;left:calc(clamp(28px,3.4vw,56px)/-2);translate:-50% -50%;display:grid;place-items:center;width:clamp(30px,2.8vw,44px);aspect-ratio:1;border-radius:50%;background:var(--link-color);color:#fff;font-weight:500;font-size:clamp(20px,2vw,30px);line-height:1;box-shadow:0 6px 20px rgba(253,0,55,.5)}
+.mg-gifts .combo__tile{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(14px,1.6vw,26px) 12px clamp(20px,2vw,30px);background:linear-gradient(180deg,rgba(44,32,34,.9),rgba(20,20,20,.92));border:1px solid rgba(255,255,255,.14);color:#fff;text-align:center;backdrop-filter:blur(6px);transition:translate .35s var(--ease),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.mg-gifts .combo__tile:hover{translate:0 -8px;border-color:rgba(255,215,161,.6);box-shadow:0 22px 50px -20px rgba(255,215,161,.4)}
+.mg-gifts .combo__tile[aria-pressed="true"]{border-color:var(--link-color);box-shadow:0 0 0 1px var(--link-color),0 22px 60px -22px rgba(253,0,55,.8)}
+.mg-gifts .combo__art{display:block;position:relative}
+.mg-gifts .combo__art::before{content:"";position:absolute;left:50%;top:56%;width:120%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,215,161,.22),transparent)}
+.mg-gifts .combo__art .box{--w:clamp(120px,12vw,180px)}
+.mg-gifts .combo__tile:hover .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.12)) rotateZ(-5deg)}
+.mg-gifts .combo__tile[aria-pressed="true"] .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.34)) translateX(calc(var(--s)*-.16)) rotateZ(-12deg)}
+.mg-gifts .combo__tile[aria-pressed="true"] .f--inside::after{opacity:1}
+.mg-gifts .combo__tile[aria-pressed="true"] .box__beam{opacity:.7}
+.mg-gifts .combo__tag{margin-top:6px;color:var(--gold);font-weight:600;font-size:clamp(12px,.95vw,14px);letter-spacing:.14em;text-transform:uppercase}
+.mg-gifts .combo__value{margin-top:8px;font-weight:500;font-size:clamp(20px,2vw,32px);line-height:1.12;text-wrap:balance}
+.mg-gifts .combo__mark{position:absolute;right:-1px;top:-1px;width:38px;height:38px;scale:0;transform-origin:100% 0;transition:scale .3s cubic-bezier(.34,1.56,.64,1);background:var(--link-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.4l3.2 3.2L15 6.8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/26px no-repeat}
+.mg-gifts .combo__tile[aria-pressed="true"] .combo__mark{scale:1}
+@media (max-width:900px){
+  .mg-gifts .combo__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .mg-gifts .combo__item+.combo__item::before{left:-13px;width:30px;font-size:20px}
+  .mg-gifts .combo__item:nth-child(3)::before{left:calc(100% + 13px);top:-13px}
+  .mg-gifts .combo__art .box{--w:clamp(110px,30vw,170px)}
+  .mg-gifts .combo__value{font-size:clamp(18px,4.6vw,26px)}}
+@media (max-width:560px){.mg-gifts .combo .button{display:block}}
+
+/* ---------- Кейси ---------- */
+.mg-gifts .cases{background:radial-gradient(50% 50% at 100% 100%,rgba(253,0,55,.12),transparent 70%),#0d0d0d}
+.mg-gifts .cases__word{position:absolute;right:-2vw;top:clamp(20px,3vw,50px);font-weight:700;font-size:19vw;line-height:.8;letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;user-select:none}
+.mg-gifts .cases__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.mg-gifts .cases__all{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:clamp(18px,1.4vw,22px);text-decoration:none;transition:color .25s}
+.mg-gifts .cases__all svg{transition:translate .3s var(--ease)}
+.mg-gifts .cases__all:hover{color:var(--link-color)}
+.mg-gifts .cases__all:hover svg{translate:4px -4px}
+.mg-gifts .cases__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,70px) clamp(24px,6vw,110px);margin-top:clamp(28px,4vw,60px)}
+.mg-gifts .case:nth-child(even){margin-top:clamp(0px,5vw,80px)}
+.mg-gifts .case__link{position:relative;display:block;text-decoration:none;padding-left:clamp(34px,3vw,48px)}
+.mg-gifts .case:nth-child(even) .case__link{padding-left:0;padding-right:clamp(34px,3vw,48px)}
+/* назва кейсу вертикально збоку, як у портфоліо на сайті */
+.mg-gifts .case__title{position:absolute;left:0;bottom:0;writing-mode:vertical-rl;rotate:180deg;font-weight:500;font-size:clamp(17px,1.4vw,22px);line-height:1;white-space:nowrap;transition:color .25s}
+.mg-gifts .case:nth-child(even) .case__title{left:auto;right:0;rotate:none}
+.mg-gifts .case__link:hover .case__title{color:var(--link-color)}
+.mg-gifts .case__media{position:relative;display:block;overflow:hidden;aspect-ratio:740/510;background:#1a1a1a}
+.mg-gifts .case__media img,.mg-gifts .case__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease),opacity .4s}
+.mg-gifts .case__media video{opacity:0}
+.mg-gifts .case__media video.is-playing{opacity:1}
+.mg-gifts .case__link:hover .case__media img{scale:1.06}
+.mg-gifts .case__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35));pointer-events:none}
+.mg-gifts .case__text{margin:14px 0 0 clamp(34px,3vw,48px);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.3);font-size:clamp(15px,1.1vw,18px);color:rgba(255,255,255,.85)}
+.mg-gifts .case:nth-child(even) .case__text{margin-left:0;margin-right:clamp(34px,3vw,48px)}
+
+/* ---------- Форма: сцена з великою коробкою (без фото) ---------- */
+.mg-gifts .request{background:
+    radial-gradient(36% 46% at 24% 54%,rgba(253,0,55,.26),transparent 100%),
+    radial-gradient(20% 26% at 24% 58%,rgba(255,215,161,.14),transparent 100%),
+    #0d0d0d}
+.mg-gifts .request__orbits{position:absolute;aspect-ratio:1;border-radius:50%;pointer-events:none;width:min(62vw,900px);left:24%;top:54%;translate:-50% -50%;opacity:.3;
+  background:radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.5px) 0 0/8px 8px;
+  -webkit-mask-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 6.5%,#000 6.8% 8.6%,transparent 8.9% 12.5%),radial-gradient(circle at 50% 50%,transparent 16%,#000 30%,transparent 70%);
+  mask-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 6.5%,#000 6.8% 8.6%,transparent 8.9% 12.5%),radial-gradient(circle at 50% 50%,transparent 16%,#000 30%,transparent 70%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;animation:mg-orbit 240s linear infinite}
+.mg-gifts .request__art{position:relative;height:clamp(300px,30vw,430px);margin-top:clamp(10px,2vw,30px);max-width:560px}
+.mg-gifts .request__glow{position:absolute;left:44%;top:56%;width:86%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,215,161,.24),rgba(253,0,55,.12) 55%,transparent)}
+.mg-gifts .request__art .request__box{position:absolute;bottom:0}
+.mg-gifts .request__box--main{--w:clamp(240px,25vw,360px);--yaw:-30deg;left:12%;animation:mg-float 6s ease-in-out infinite}
+.mg-gifts .request__box--side{--w:clamp(130px,13vw,190px);--yaw:-56deg;left:0;bottom:6%}
+/* коробка відкривається, щойно обрано хоча б один подарунок */
+.mg-gifts .request.has-gifts .request__box--main .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.62)) translateX(calc(var(--s)*-.46)) rotateZ(-22deg) rotateX(14deg)}
+.mg-gifts .request.has-gifts .request__box--main .f--inside::after{opacity:1}
+.mg-gifts .request.has-gifts .request__box--main .box__beam{opacity:.95}
+.mg-gifts .request__panel{background:rgba(22,22,22,.82);backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 3px 0 var(--link-color)}
+
+/* ---------- FAQ та умови ---------- */
+.mg-gifts .faq{background:radial-gradient(40% 50% at 0% 40%,rgba(253,0,55,.1),transparent 70%),#111}
+.mg-gifts .faq__orbits{width:max(60vw,640px);right:-22%;top:50%;translate:0 -50%;opacity:.28}
+.mg-gifts .terms{overflow:visible}
+
+@media (max-width:900px){
+  .mg-gifts .hero{min-height:0;display:block}
+  .mg-gifts .hero__row{grid-template-columns:1fr}
+  .mg-gifts .hero__art{height:clamp(280px,70vw,440px);max-width:560px}
+  .mg-gifts .hero__orbits{left:50%;top:74%;width:1000px}
+  .mg-gifts .hero__year{font-size:46vw;bottom:auto;top:16%;left:-3vw}
+  .mg-gifts .request__art{display:none}
+  .mg-gifts .request__orbits{left:50%;top:20%}}
+@media (max-width:640px){
+  .mg-gifts .cases__grid{grid-template-columns:1fr}
+  .mg-gifts .case:nth-child(even){margin-top:0}
+  .mg-gifts .case__link,.mg-gifts .case:nth-child(even) .case__link{padding:0}
+  .mg-gifts .case__title,.mg-gifts .case:nth-child(even) .case__title{position:static;writing-mode:horizontal-tb;rotate:none;margin-bottom:10px;font-size:20px}
+  .mg-gifts .case__text,.mg-gifts .case:nth-child(even) .case__text{margin-left:0;margin-right:0}}
+@media (prefers-reduced-motion:reduce){
+  .mg-gifts .hero__year{translate:none}
+  .mg-gifts .marquee__track{translate:0 0}}
+
+/* ---------- Ялинка ---------- */
+.mg-gifts .tree{position:absolute;display:block;aspect-ratio:400/540;pointer-events:none}
+.mg-gifts .tree svg{display:block;width:100%;height:100%;overflow:visible}
+.mg-gifts .tree__light{animation:mg-bulb 2.4s ease-in-out infinite}
+.mg-gifts .tree__star{transform-box:fill-box;transform-origin:center;animation:mg-starPulse 3.2s ease-in-out infinite}
+@keyframes mg-bulb{0%,100%{opacity:1}50%{opacity:.22}}
+@keyframes mg-starPulse{0%,100%{scale:1;opacity:1}50%{scale:1.1;opacity:.82}}
+
+/* перший екран: ялинка на «планеті», подарунки під нею */
+.mg-gifts .hero__art{height:clamp(360px,42vw,640px)}
+.mg-gifts .hero__planet{top:80%}
+.mg-gifts .hero__glow{top:42%}
+.mg-gifts .hero__tree{left:50%;bottom:5%;height:97%;z-index:1;translate:calc(-50% + var(--px,0)*10px) calc(var(--py,0)*8px);transition:translate .6s ease-out;animation:mg-fadeIn 1.2s .25s backwards}
+.mg-gifts .hero__art .hero__box--main{--w:clamp(126px,13vw,196px);--yaw:-30deg;left:3%;margin-left:0;bottom:-1%;z-index:3}
+.mg-gifts .hero__art .hero__box--back{--w:clamp(100px,10.500vw,156px);--yaw:-48deg;left:auto;right:2%;bottom:1%;z-index:2}
+.mg-gifts .hero__art .hero__box--front{--w:clamp(82px,8.500vw,122px);--yaw:-20deg;right:auto;left:47%;bottom:-4%;z-index:4}
+
+/* блок форми: та сама ялинка, під нею коробка, що відкривається після вибору подарунка */
+.mg-gifts .request__art{height:clamp(340px,33vw,520px)}
+.mg-gifts .request__glow{left:50%;top:50%;width:100%}
+.mg-gifts .request__tree{left:50%;bottom:3%;height:97%;translate:-50% 0;z-index:1}
+.mg-gifts .request__art .request__box{z-index:2}
+.mg-gifts .request__box--main{--w:clamp(140px,14vw,200px);left:2%;bottom:-2%}
+.mg-gifts .request__box--side{--w:clamp(96px,9.500vw,136px);left:auto;right:6%;bottom:0}
+@media (max-width:900px){
+  .mg-gifts .hero__art{height:clamp(340px,92vw,520px)}
+}
+@media (prefers-reduced-motion:reduce){.mg-gifts .hero__tree{translate:-50% 0}}
+
+/* ---------- Сумісність: плитки без коробок — іконка напряму та великий номінал ---------- */
+.mg-gifts .combo__tile{padding:clamp(26px,3vw,46px) 16px clamp(26px,2.800vw,42px)}
+.mg-gifts .combo__icon{display:grid;place-items:center;width:clamp(60px,5.400vw,84px);aspect-ratio:1;margin-bottom:clamp(16px,1.800vw,26px);border:1px solid rgba(255,255,255,.22);color:var(--gold);transition:background-color .3s,border-color .3s,color .3s}
+.mg-gifts .combo__icon svg{width:54%;height:54%}
+.mg-gifts .combo__tile[aria-pressed="true"] .combo__icon{background:var(--link-color);border-color:var(--link-color);color:#fff}
+.mg-gifts .combo__value{font-size:clamp(24px,2.500vw,42px);margin-top:10px}
+@media (max-width:900px){.mg-gifts .combo__value{font-size:clamp(20px,5.400vw,30px)}}

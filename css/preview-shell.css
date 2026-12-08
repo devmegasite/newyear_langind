@@ -1,0 +1,29 @@
+/* ЛИШЕ ДЛЯ ЛОКАЛЬНОГО ПРЕВ'Ю. На основному сайті цей файл не підключається:
+   шапка й підвал там штатні. Тут — їхня спрощена копія, щоб лендинг було видно в контексті. */
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#111;color:#fff;font-family:"Gilroy",sans-serif;font-size:20px;--text-color:#fff;--link-color:#FD0037}
+body>main{flex:1}
+.site-header a,.site-footer a{color:inherit}
+.site-header img,.site-footer img{display:block;max-width:100%;height:auto}
+.site-header .container,.site-footer .container{width:100%;max-width:1380px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
+.lang__link{font-family:inherit;background:none;border:0;padding:0;cursor:pointer}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#111;padding:10px 16px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+.site-header{position:absolute;left:0;top:0;width:100%;padding:24px 0;z-index:20}
+.site-header__row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:block;width:clamp(130px,14vw,170px)}
+.lang{display:flex;align-items:center}
+.lang__link{min-width:44px;height:44px;margin:0 2px;font-weight:500;font-size:16px;color:var(--text-color);transition:color .3s}
+.lang__link:hover,.lang__link[aria-pressed="true"]{color:var(--link-color)}
+.site-footer__row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-top:1px solid rgba(255,255,255,.1)}
+.site-footer__logo{display:block;width:160px}
+.site-footer__copy{font-size:14px;line-height:150%;color:rgba(255,255,255,.5);text-align:center}
+.site-footer__sitemap{text-decoration:none;font-size:16px;line-height:150%;transition:color .2s;padding:10px 0}
+.site-footer__sitemap:hover{color:var(--link-color)}
+.site-footer__profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;padding:0 0 24px}
+.site-footer__profiles a{text-decoration:none;font-size:13px;line-height:150%;color:rgba(255,255,255,.55);transition:color .2s;padding:4px 0}
+.site-footer__profiles a:hover{color:var(--link-color)}
+@media (max-width:900px){
+.site-footer__row{flex-direction:column}
+.site-footer__logo{order:-3}
+.site-footer__sitemap{order:-2}
+}

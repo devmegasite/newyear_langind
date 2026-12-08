@@ -1,0 +1,22 @@
+/* Акційні вставки для основного сайту (п. 9 ТЗ): банер на головну та плашки на сторінки послуг.
+   Розраховано на стилі megasite.ua (Gilroy, --link-color). */
+.mg-promo[hidden]{display:none !important}
+.mg-promo{--mg-red:var(--link-color,#FD0037);--mg-gold:#e6c27a;font-family:"Gilroy",sans-serif;color:#fff;box-sizing:border-box}
+.mg-promo *{box-sizing:border-box}
+.mg-promo__cta{display:inline-block;flex:none;background:var(--mg-red);color:#fff;font-weight:700;font-size:14px;line-height:1.25;text-transform:uppercase;text-decoration:none;text-align:center;padding:16px 24px;transition:background-color .3s,color .3s}
+.mg-promo__cta:hover,.mg-promo__cta:focus-visible{background:#fff;color:#111}
+.mg-promo__cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Банер на головну */
+.mg-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:clamp(20px,3vw,36px) clamp(18px,4vw,48px);overflow:hidden;border:1px solid rgba(255,255,255,.12);
+  background:radial-gradient(50% 160% at 88% 50%,rgba(253,0,55,.28),transparent 70%),radial-gradient(30% 120% at 70% 60%,rgba(255,215,161,.16),transparent 70%),#151515}
+.mg-banner__label{display:block;margin-bottom:8px;color:var(--mg-gold);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.mg-banner__title{margin:0;font-weight:500;font-size:clamp(22px,calc(16px + 1.6vw),40px);line-height:1.1;letter-spacing:-.01em}
+
+/* Компактна плашка на сторінку послуги */
+.mg-plaque{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:14px 16px 14px 20px;background:#1a1a1a;border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--mg-red)}
+.mg-plaque__body{flex:1 1 260px;min-width:0}
+.mg-plaque__tag{display:block;color:var(--mg-gold);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.mg-plaque__title{display:block;margin-top:4px;font-weight:500;font-size:clamp(17px,calc(15px + .4vw),21px);line-height:1.25}
+.mg-plaque .mg-promo__cta{padding:13px 18px;font-size:13px}
+@media (max-width:560px){.mg-promo__cta{width:100%}}

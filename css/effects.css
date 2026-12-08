@@ -1,0 +1,98 @@
+/* Megasite Business Gifts 2027 — сніг, анімації, інтерактив.
+   Усе тут декоративне: без цього файлу сторінка лишається повністю робочою. */
+
+/* ---------- Сніг ---------- */
+.mg-gifts .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;opacity:0;transition:opacity .8s}
+.mg-gifts .snow.is-on{opacity:1}
+/* перемикач снігу: плаваюча кнопка всередині лендингу, не залежить від шапки сайту */
+.mg-gifts .snow-toggle{position:fixed;left:16px;bottom:20px;z-index:50;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(29,29,29,.92);border:1px solid rgba(255,255,255,.18);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:color .3s,border-color .3s,rotate .6s var(--ease)}
+.mg-gifts .snow-toggle:hover{color:var(--link-color);border-color:var(--link-color);rotate:60deg}
+.mg-gifts .snow-toggle[aria-pressed="false"]{color:rgba(255,255,255,.4)}
+.mg-gifts .snow-toggle[aria-pressed="true"] svg{animation:mg-spin 14s linear infinite}
+@media (max-width:560px){.mg-gifts .snow-toggle{bottom:86px;left:10px;width:42px;height:42px}}
+
+/* ---------- Перший екран: поява ---------- */
+@keyframes mg-rise{from{opacity:0;translate:0 26px}}
+@keyframes mg-dropIn{0%{opacity:0;scale:.5;translate:0 -60px}60%{opacity:1;scale:1.06;translate:0 6px}100%{scale:1;translate:0 0}}
+@keyframes mg-fadeIn{from{opacity:0}}
+.mg-gifts .hero__dates{animation:mg-rise .8s var(--ease) .1s backwards}
+.mg-gifts .hero h1{animation:mg-rise .9s var(--ease) .2s backwards}
+.mg-gifts .hero__text{animation:mg-rise .9s var(--ease) .35s backwards}
+.mg-gifts .hero .button{animation:mg-rise .9s var(--ease) .5s backwards}
+.mg-gifts .hero__glow{animation:mg-fadeIn 1.6s .2s backwards,mg-breathe 7s ease-in-out 1.8s infinite}
+@keyframes mg-breathe{0%,100%{scale:1;opacity:1}50%{scale:1.08;opacity:.8}}
+
+/* коробки першого екрана: падають по черзі, потім реагують на курсор */
+.mg-gifts .hero__art .hero__box{--depth:12px;translate:calc(var(--px,0)*var(--depth)) calc(var(--py,0)*var(--depth));transition:translate .5s ease-out}
+.mg-gifts .hero__art .hero__box--back{--depth:8px;animation:mg-dropIn .9s var(--ease) .45s backwards}
+.mg-gifts .hero__art .hero__box--main{--depth:18px;animation:mg-dropIn .9s var(--ease) .65s backwards,mg-float 6s ease-in-out 1.6s infinite}
+.mg-gifts .hero__art .hero__box--front{--depth:30px;animation:mg-dropIn .9s var(--ease) .85s backwards}
+.mg-gifts .hero__lights{translate:calc(var(--px,0)*-10px) calc(var(--py,0)*-10px);transition:translate .8s ease-out}
+.mg-gifts .hero__glow{translate:calc(var(--px,0)*-14px) calc(var(--py,0)*-14px);transition:translate .8s ease-out}
+
+/* блиск на головній кнопці та бейджі з датами */
+.mg-gifts .hero .button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:2;pointer-events:none;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:mg-shine 4.5s ease-in-out 2s infinite}
+@keyframes mg-shine{0%,70%{left:-60%}100%{left:130%}}
+.mg-gifts .hero__dates span{position:relative;overflow:hidden}
+.mg-gifts .hero__dates span::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(230,194,122,.35),transparent);animation:mg-shine 6s ease-in-out 3s infinite}
+
+/* ---------- Поява блоків під час прокрутки ---------- */
+.mg-js .mg-gifts [data-reveal]{opacity:0;translate:0 28px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.mg-js .mg-gifts [data-reveal].is-in{opacity:1;translate:0 0}
+.mg-js .mg-gifts .gifts__grid:not(.is-in) .gift{opacity:0}
+.mg-gifts .gifts__grid.is-in .gift{animation:mg-giftIn .8s var(--ease) backwards;animation-delay:calc(var(--i,0)*.13s)}
+@keyframes mg-giftIn{0%{opacity:0;translate:0 50px;scale:.92}70%{opacity:1;translate:0 -6px;scale:1.01}}
+
+/* ---------- Бокси ---------- */
+/* закриті бокси час від часу «трусяться», запрошуючи відкрити */
+.mg-gifts .gift__art{transform-origin:50% 92%}
+.mg-gifts .gift:not(.gift--open) .gift__art{animation:mg-wobble 6.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.9s + 2s)}
+.mg-gifts .gift:not(.gift--open):hover .gift__art,.mg-gifts .gift:not(.gift--open):focus-within .gift__art{animation:none}
+@keyframes mg-wobble{0%,84%,100%{rotate:0deg}87%{rotate:-5deg}90%{rotate:5deg}93%{rotate:-3deg}96%{rotate:2deg}}
+/* нахил коробки за курсором */
+/* відкриття: коробка підстрибує, світло пульсує */
+@keyframes mg-boxPop{0%{scale:1}35%{scale:1.08 .92}65%{scale:.96 1.05}100%{scale:1}}
+.mg-gifts .gift--open .gift__art::before{animation:mg-glowPulse 3.5s ease-in-out .6s infinite}
+@keyframes mg-glowPulse{0%,100%{opacity:1}50%{opacity:.6}}
+.mg-gifts .gift--open .gift__title{animation:mg-rise .5s var(--ease) .08s backwards}
+.mg-gifts .gift--open .gift__text{animation:mg-rise .5s var(--ease) .16s backwards}
+.mg-gifts .gift--open .gift__actions{animation:mg-rise .5s var(--ease) .24s backwards}
+.mg-gifts .gift__open-label::after{animation:mg-nudge 1.6s ease-in-out infinite}
+@keyframes mg-nudge{0%,100%{translate:0 0}50%{translate:0 4px}}
+/* вибір: спалах рамки */
+.mg-gifts .gift::after{content:"";position:absolute;inset:-1px;pointer-events:none;border:2px solid var(--link-color);opacity:0}
+.mg-gifts .gift.is-burst::after{animation:mg-ring .7s ease-out}
+@keyframes mg-ring{0%{opacity:.9;inset:-1px}100%{opacity:0;inset:-18px}}
+.mg-gifts .gift__added{animation:mg-rise .35s var(--ease) backwards}
+
+.mg-gifts .confetti{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform,opacity}
+
+/* ---------- Сумісність, форма, CTA ---------- */
+.mg-gifts .combo__sign.is-in span{animation:mg-popIn .55s var(--ease) backwards}
+.mg-gifts .combo__sign.is-in b{animation:mg-fadeIn .4s backwards}
+.mg-gifts .combo__sign.is-in span:nth-of-type(1){animation-delay:.15s}
+.mg-gifts .combo__sign.is-in b:nth-of-type(1){animation-delay:.3s}
+.mg-gifts .combo__sign.is-in span:nth-of-type(2){animation-delay:.4s}
+.mg-gifts .combo__sign.is-in b:nth-of-type(2){animation-delay:.55s}
+.mg-gifts .combo__sign.is-in span:nth-of-type(3){animation-delay:.65s}
+.mg-gifts .combo__sign.is-in b:nth-of-type(3){animation-delay:.8s}
+.mg-gifts .combo__sign.is-in span:nth-of-type(4){animation-delay:.9s}
+@keyframes mg-popIn{0%{opacity:0;scale:.4}70%{opacity:1;scale:1.12}100%{scale:1}}
+.mg-gifts .combo__sign span{transition:translate .3s var(--ease),background-color .3s}
+.mg-gifts .combo__sign span:hover{translate:0 -6px;background:var(--surface-2)}
+
+.mg-gifts .cta-bar__count.is-bump b{display:inline-block;animation:mg-bump .45s var(--ease)}
+@keyframes mg-bump{0%{scale:1}40%{scale:1.6;color:var(--gold)}100%{scale:1}}
+.mg-gifts .check input:checked~.check__box{animation:mg-popIn .3s var(--ease)}
+.mg-gifts .form__success:not([hidden]) .form__success-mark{animation:mg-popIn .6s var(--ease)}
+.mg-gifts .form__success:not([hidden]) p{animation:mg-rise .6s var(--ease) .2s backwards}
+.mg-gifts .form__error:not([hidden]){animation:mg-shake .4s}
+@keyframes mg-shake{0%,100%{translate:0}25%{translate:-6px}50%{translate:5px}75%{translate:-3px}}
+.mg-gifts .faq__item[open] p{animation:mg-rise .35s var(--ease)}
+
+/* ---------- Зменшений рух ---------- */
+@media (prefers-reduced-motion:reduce){
+  .mg-js .mg-gifts [data-reveal]{opacity:1;translate:none}
+  .mg-js .mg-gifts .gifts__grid:not(.is-in) .gift{opacity:1}
+  .mg-gifts .hero .button::after,.mg-gifts .hero__dates span::after{display:none}
+  .mg-gifts .hero__art .hero__box,.mg-gifts .hero__lights,.mg-gifts .hero__glow{translate:none}}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акційні вставки для основного сайту — Megasite Business Gifts 2027</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/preview-shell.css">
+  <link rel="stylesheet" href="promo.css">
+  <style>
+    .demo{padding:48px 0 80px}
+    .demo h1{font-size:32px;margin-bottom:8px}
+    .demo h2{font-size:20px;margin:40px 0 14px;color:rgba(255,255,255,.7);font-weight:500}
+    .demo p{color:rgba(255,255,255,.6);font-size:16px}
+    .demo__stack{display:grid;gap:12px}
+  </style>
+</head>
+<body>
+  <main class="demo mg-gifts">
+    <div class="container container--narrow">
+      <h1>Вставки для основного сайту</h1>
+      <p>Демо п. 9 ТЗ. Вставки самі зникають після 15.01.2027. Мова — з атрибута lang сторінки або data-lang.</p>
+
+      <h2>Головна — банер (UA)</h2>
+      <div class="mg-promo" data-mg-promo="banner" hidden></div>
+
+      <h2>Головна — банер (RU)</h2>
+      <div class="mg-promo" data-mg-promo="banner" data-lang="ru" hidden></div>
+
+      <h2>Сторінки послуг — компактні плашки</h2>
+      <div class="demo__stack">
+        <div class="mg-promo" data-mg-promo="plaque" data-gift="dev" hidden></div>
+        <div class="mg-promo" data-mg-promo="plaque" data-gift="ai" hidden></div>
+        <div class="mg-promo" data-mg-promo="plaque" data-gift="design" hidden></div>
+        <div class="mg-promo" data-mg-promo="plaque" data-gift="ads" data-lang="ru" hidden></div>
+      </div>
+    </div>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="promo.js"></script>
+</body>
+</html>

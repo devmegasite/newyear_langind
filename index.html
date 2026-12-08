@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новорічні подарунки для вашого бізнесу — Megasite Business Gifts 2027</title>
+  <meta name="description" content="Реалізуйте свої бізнес-плани у 2027 році на вигідних умовах від Megasite. Обирайте подарунки та поєднуйте пропозиції. 14 грудня - 15 січня.">
+  <meta name="theme-color" content="#111111">
+  <link rel="preload" href="fonts/Gilroy-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Gilroy-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/box.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/preview-shell.css"><!-- лише для прев'ю: стилі заглушок шапки й підвалу -->
+  <script>document.documentElement.classList.add("mg-js")</script>
+</head>
+<body>
+  <a class="skip-link" href="#gifts" data-i18n="skip">Перейти до подарунків</a>
+
+  <!-- ЗАГЛУШКА ДЛЯ ПРЕВ'Ю: на сайті тут штатна шапка megasite.ua -->
+  <header id="site-header" class="site-header">
+    <div class="container site-header__row">
+      <a class="logo" href="https://megasite.ua/ua/" data-link="home" data-i18n-aria="home.label" aria-label="Megasite — на головну">
+        <img src="img/logo.svg" width="244" height="46" alt="Megasite">
+      </a>
+      <nav class="lang" data-i18n-aria="lang.label" aria-label="Мова сайту">
+        <button type="button" class="lang__link" data-lang="ua" lang="uk" aria-pressed="true">UA</button>
+        <button type="button" class="lang__link" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ЛЕНДИНГ: усе всередині .mg-gifts переноситься на сайт як є ===== -->
+  <main class="mg-gifts" id="mg-gifts" data-lang="">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <!-- 1. Перший екран -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__orbits" aria-hidden="true"></div>
+      <div class="hero__year" aria-hidden="true">2027</div>
+      <div class="hero__lights" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="container hero__row">
+        <div class="hero__content">
+          <p class="hero__dates"><span data-i18n="hero.dates">14 грудня - 15 січня</span></p>
+          <h1 id="hero-title" data-i18n="hero.title">Новорічні подарунки для вашого бізнесу</h1>
+          <p class="hero__text" data-i18n="hero.text">Реалізуйте свої бізнес-плани у 2027 році на вигідних умовах від Megasite. Обирайте подарунки та поєднуйте пропозиції.</p>
+          <a class="button" href="#gifts" data-scroll><span class="button__inner" data-i18n="hero.cta">Відкрити подарунки</span></a>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__glow"></div>
+          <div class="hero__planet"></div>
+          <div class="tree hero__tree"></div>
+          <div class="box box--white hero__box hero__box--back"></div>
+          <div class="box box--red hero__box hero__box--main"></div>
+          <div class="box box--graphite hero__box hero__box--front"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee-track"></div></div>
+
+    <!-- 2. Подарункові бокси -->
+    <section class="gifts section" id="gifts" aria-labelledby="gifts-title" tabindex="-1">
+      <div class="container">
+        <h2 id="gifts-title" data-reveal data-i18n="gifts.title">Оберіть подарунки для вашого бізнесу</h2>
+        <p class="section__lead" data-reveal data-i18n="gifts.hint">Натисніть на бокс, щоб дізнатися, що всередині.</p>
+        <ul class="gifts__grid" id="gifts-grid"></ul>
+      </div>
+    </section>
+
+    <!-- 3. Сумісність -->
+    <section class="combo section" aria-labelledby="combo-title">
+      <div class="combo__orbits" aria-hidden="true"></div>
+      <div class="container">
+        <div class="combo__head" data-reveal>
+          <h2 id="combo-title" data-i18n="combo.title">Більше подарунків - більше можливостей</h2>
+          <p data-i18n="combo.text">Усі пропозиції можна поєднувати. Оберіть один або кілька подарунків, залиште заявку, а ми зафіксуємо умови та зв’яжемося з вами, щоб обговорити ваші плани.</p>
+        </div>
+        <ul class="combo__list" id="combo-list" data-reveal></ul>
+        <div class="combo__foot" data-reveal>
+          <a class="button" href="#request" data-scroll><span class="button__inner" data-i18n="btn.toForm">Перейти до заявки</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кейси з портфоліо -->
+    <section class="cases section" aria-labelledby="cases-title">
+      <div class="cases__word" aria-hidden="true">Portfolio</div>
+      <div class="container">
+        <div class="cases__head" data-reveal>
+          <h2 id="cases-title" data-i18n="cases.title">Наші кейси</h2>
+          <a class="cases__all" href="https://megasite.ua/ua/portfolio" data-link="portfolio" target="_blank" rel="noopener"><span data-i18n="cases.all">Усі проекти</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+        <ul class="cases__grid" id="cases-grid"></ul>
+      </div>
+    </section>
+
+    <!-- 4. Форма -->
+    <section class="request section" id="request" aria-labelledby="request-title" tabindex="-1">
+      <div class="request__orbits" aria-hidden="true"></div>
+      <div class="container request__row">
+        <div class="request__intro" data-reveal>
+          <h2 id="request-title" data-i18n="form.title">Отримайте подарунки для вашого бізнесу</h2>
+          <div class="request__art" aria-hidden="true">
+            <div class="request__glow"></div>
+            <div class="tree request__tree"></div>
+            <div class="box box--white request__box request__box--side"></div>
+            <div class="box box--red request__box request__box--main"></div>
+          </div>
+        </div>
+
+        <div class="request__panel" data-reveal>
+          <form class="form" id="gift-form" novalidate>
+            <div class="form__error" id="form-error" role="alert" hidden></div>
+
+            <div class="field">
+              <input class="field__input" type="text" id="f-name" name="name" autocomplete="name" required aria-required="true" placeholder=" " maxlength="120">
+              <label class="field__label" for="f-name" data-i18n="form.name">Ім’я*</label>
+              <span class="field__decor"></span>
+            </div>
+
+            <div class="field">
+              <input class="field__input" type="text" id="f-contact" name="contact" inputmode="email" autocomplete="on" required aria-required="true" placeholder=" " maxlength="120">
+              <label class="field__label" for="f-contact" data-i18n="form.contact">Телефон або email*</label>
+              <span class="field__decor"></span>
+            </div>
+
+            <fieldset class="choice" id="f-gifts" aria-required="true">
+              <legend data-i18n="form.gifts">Які подарунки вас цікавлять?*</legend>
+              <div class="choice__list" id="form-gifts"></div>
+            </fieldset>
+
+            <div class="field field--area">
+              <textarea class="field__input" id="f-comment" name="comment" rows="3" placeholder=" " maxlength="2000"></textarea>
+              <label class="field__label" for="f-comment" data-i18n="form.comment">Коментар (необов’язково)</label>
+              <span class="field__decor"></span>
+            </div>
+
+            <!-- honeypot: приховане поле проти ботів -->
+            <div class="form__hp" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <label class="check check--consent" id="f-consent-wrap">
+              <input type="checkbox" id="f-consent" name="consent" required aria-required="true">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text" data-i18n="form.consent">Даю згоду на обробку персональних даних*</span>
+            </label>
+
+            <button class="button button--wide" type="submit" id="form-submit"><span class="button__inner" data-i18n="form.submit">Зафіксувати подарунки</span></button>
+            <p class="form__note" data-i18n="form.note">Без передоплати та фінансових зобов’язань.</p>
+          </form>
+
+          <div class="form__success" id="form-success" role="status" tabindex="-1" hidden>
+            <span class="form__success-mark" aria-hidden="true"></span>
+            <p data-i18n="form.success">Дякуємо! Вашу заявку отримано. Менеджер Megasite зв’яжеться з вами для уточнення деталей.</p>
+          </div>
+
+          <div class="form__ended" id="form-ended" role="status" hidden>
+            <p data-i18n="form.ended">Акцію завершено. Прийом акційних заявок закрито.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="faq section" aria-labelledby="faq-title">
+      <div class="faq__orbits" aria-hidden="true"></div>
+      <div class="container container--narrow">
+        <h2 id="faq-title" data-reveal data-i18n="faq.title">Часті запитання</h2>
+        <div class="faq__list" id="faq-list" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 6. Умови акції -->
+    <section class="terms section" aria-label="Умови акції">
+      <div class="container container--narrow">
+        <p class="terms__legal" data-reveal data-i18n="terms.legal">Акція діє з 14.12.2026 до 15.01.2027 включно. Зафіксованими акційними умовами можна скористатися до 31.03.2027 включно. Бонуси не підлягають обміну на грошовий еквівалент.</p>
+        <details class="terms__details">
+          <summary><span data-i18n="terms.title">Умови акції Megasite Business Gifts 2027</span></summary>
+          <ol class="terms__list" id="terms-list"></ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- Плаваюча CTA після вибору подарунків -->
+    <div class="cta-bar" id="cta-bar" hidden>
+      <span class="cta-bar__count" aria-live="polite"><span class="cta-bar__check" aria-hidden="true"></span><b id="cta-count">0</b>/4</span>
+      <a class="button button--small" href="#request" data-scroll><span class="button__inner" data-i18n="btn.toForm">Перейти до заявки</span></a>
+    </div>
+
+    <button type="button" class="snow-toggle" id="snow-toggle" aria-pressed="true" data-i18n-aria="snow.label" aria-label="Сніг">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 5.5L9.6 3.4M12 5.5l2.4-2.1M12 18.5l-2.4 2.1M12 18.5l2.4 2.1M6.4 8.8l-3-.9M6.4 8.8l-.7-3.1M17.6 15.2l3 .9M17.6 15.2l.7 3.1M17.6 8.8l3-.9M17.6 8.8l.7-3.1M6.4 15.2l-3 .9M6.4 15.2l-.7 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </main>
+  <!-- ===== /ЛЕНДИНГ ===== -->
+
+  <!-- ЗАГЛУШКА ДЛЯ ПРЕВ'Ю: на сайті тут штатний підвал megasite.ua -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__row">
+        <a class="site-footer__logo" href="https://megasite.ua/ua/" data-link="home" data-i18n-aria="home.label" aria-label="Megasite — на головну">
+          <img src="img/logo.svg" width="160" height="30" alt="Megasite" loading="lazy">
+        </a>
+        <div class="site-footer__copy" data-i18n="footer.copy">© 2010-2026 ТОВ "МЕГА ВЕБ" Створення сайтів</div>
+        <a class="site-footer__sitemap" href="https://megasite.ua/ua/sitemap.html" data-link="sitemap" data-i18n="footer.sitemap">Мапа сайту</a>
+      </div>
+      <div class="site-footer__profiles">
+        <a href="https://www.linkedin.com/company/megasite/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/megasiteagency/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/megasite_agency/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://clutch.co/profile/megasite" target="_blank" rel="noopener noreferrer">Clutch</a>
+        <a href="https://www.goodfirms.co/company/megasite" target="_blank" rel="noopener noreferrer">GoodFirms</a>
+        <a href="https://themanifest.com/company/megasite" target="_blank" rel="noopener noreferrer">The Manifest</a>
+        <a href="https://www.designrush.com/agency/profile/megasite" target="_blank" rel="noopener noreferrer">DesignRush</a>
+        <a href="https://it-rating.ua/megasite" target="_blank" rel="noopener noreferrer">IT-Rating</a>
+        <a href="https://jobs.dou.ua/companies/megasite/" target="_blank" rel="noopener noreferrer">DOU</a>
+        <a href="https://megasitegroup.com/" target="_blank" rel="noopener noreferrer">Megasite Group</a>
+        <a href="https://www.youtube.com/@megasitewebproduction5121" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

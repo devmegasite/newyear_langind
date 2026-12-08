@@ -1,0 +1,116 @@
+/* Megasite Business Gifts 2027 — об'ємна подарункова коробка на CSS 3D.
+   Розмір задає --w. Кришка — окрема 3D-група, яка знімається під час відкриття. */
+
+.mg-gifts .box{
+  --w:160px;
+  --s:calc(var(--w)*.54);            /* сторона корпусу */
+  --h:calc(var(--s)*.86);            /* висота корпусу */
+  --L:calc(var(--s)*1.1);            /* сторона кришки */
+  --lh:calc(var(--s)*.25);           /* висота кришки */
+  --ly:calc(var(--h)/-2 - var(--lh)*.08);
+  --yaw:-34deg;--pitch:-21deg;
+  --paper:#d6002f;--ribbon:#f4f1ea;--pattern:linear-gradient(transparent,transparent);
+  position:relative;display:block;flex:none;width:var(--w);height:calc(var(--w)*1.12);
+  perspective:calc(var(--w)*5);perspective-origin:50% 28%;
+}
+.mg-gifts .box--red{--paper:#d4002e;--ribbon:#f6f2ea;--pattern:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 2px,transparent 2px 11px)}
+.mg-gifts .box--white{--paper:#ece6da;--ribbon:#e3002f;--pattern:radial-gradient(circle,rgba(176,134,66,.55) 1px,transparent 1.7px) 0 0/11px 11px}
+.mg-gifts .box--graphite{--paper:#303033;--ribbon:#e3002f;--pattern:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 10px)}
+.mg-gifts .box--wine{--paper:#5c0a1c;--ribbon:#dcb56a;--pattern:radial-gradient(circle,rgba(220,181,106,.5) 1px,transparent 1.7px) 0 0/10px 10px}
+
+.mg-gifts .box__scene{position:absolute;left:50%;top:66%;width:0;height:0;transform-style:preserve-3d;
+  transform:rotateX(calc(var(--pitch) + var(--rx,0deg))) rotateY(calc(var(--yaw) + var(--ry,0deg)));
+  transition:transform .35s ease-out}
+.mg-gifts .box__body,.mg-gifts .box__lid,.mg-gifts .box__bow{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.mg-gifts .box i{position:absolute;display:block}
+
+/* ---- грані: папір з візерунком, атласна стрічка, світло ---- */
+.mg-gifts .f{
+  --ribbon-v:linear-gradient(90deg,transparent 40.5%,rgba(255,255,255,.38) 42%,rgba(255,255,255,0) 47%,rgba(0,0,0,0) 53%,rgba(0,0,0,.2) 58.5%,transparent 59.5%),
+             linear-gradient(90deg,transparent 40%,var(--ribbon) 40% 60%,transparent 60%);
+  --light:linear-gradient(transparent,transparent);
+  backface-visibility:hidden;outline:1px solid transparent;
+  background:var(--light),var(--ribbon-v),var(--pattern),var(--paper);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+}
+.mg-gifts .box__body .f{width:var(--s);height:var(--h);left:calc(var(--s)/-2);top:calc(var(--h)/-2)}
+.mg-gifts .box__body .f--front{transform:translateZ(calc(var(--s)/2));
+  --light:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 16%,transparent 30%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 22%),linear-gradient(105deg,rgba(255,255,255,.14),transparent 55%)}
+.mg-gifts .box__body .f--right{transform:rotateY(90deg) translateZ(calc(var(--s)/2));
+  --light:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 16%,transparent 30%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 22%),linear-gradient(90deg,rgba(0,0,0,.26),rgba(0,0,0,.46))}
+/* нутро коробки: темне, а після відкриття — тепле світло */
+.mg-gifts .box__body .f--inside{width:var(--s);height:var(--s);top:calc(var(--s)/-2);transform:translateY(calc(var(--h)/-2 + 1px)) rotateX(90deg);backface-visibility:visible;
+  background:radial-gradient(circle at 50% 50%,#23090f,#060606 75%);box-shadow:inset 0 0 calc(var(--s)*.2) #000}
+.mg-gifts .box__body .f--inside::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s .15s;
+  background:radial-gradient(circle at 50% 50%,#fffbe9,#ffd98c 38%,#c9791e 72%,#5a2c0c)}
+
+.mg-gifts .box__lid{transform:translateY(var(--ly));transition:transform .75s cubic-bezier(.34,1.45,.5,1)}
+.mg-gifts .box__lid .f{width:var(--L);height:var(--lh);left:calc(var(--L)/-2);top:calc(var(--lh)/-2)}
+.mg-gifts .box__lid .f--front{transform:translateZ(calc(var(--L)/2));--light:linear-gradient(105deg,rgba(255,255,255,.2),transparent 60%),linear-gradient(0deg,rgba(0,0,0,.22),transparent 40%)}
+.mg-gifts .box__lid .f--right{transform:rotateY(90deg) translateZ(calc(var(--L)/2));--light:linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.42))}
+.mg-gifts .box__lid .f--left{transform:rotateY(-90deg) translateZ(calc(var(--L)/2));--light:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3))}
+.mg-gifts .box__lid .f--back{transform:rotateY(180deg) translateZ(calc(var(--L)/2));--light:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4))}
+.mg-gifts .box__lid .f--top{height:var(--L);top:calc(var(--L)/-2);transform:translateY(calc(var(--lh)/-2)) rotateX(90deg);backface-visibility:visible;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,0) 55%,rgba(0,0,0,.12)),
+    radial-gradient(circle at 50% 50%,rgba(0,0,0,.35) 0 9%,transparent 22%),
+    var(--ribbon-v),
+    linear-gradient(0deg,transparent 40%,var(--ribbon) 40% 60%,transparent 60%),
+    var(--pattern),var(--paper)}
+
+/* ---- бант ---- */
+.mg-gifts .box__bow{transform:translateY(calc(var(--lh)/-2 - var(--s)*.035)) rotateY(calc(var(--yaw)*-1))}
+.mg-gifts .loop{width:calc(var(--s)*.46);height:calc(var(--s)*.33);top:calc(var(--s)*-.33);
+  background:
+    radial-gradient(ellipse at 38% 26%,rgba(255,255,255,.7),rgba(255,255,255,0) 42%),
+    radial-gradient(ellipse 34% 26% at 54% 62%,rgba(0,0,0,.34) 0 55%,rgba(0,0,0,.12) 80%,transparent 100%),
+    linear-gradient(160deg,transparent 55%,rgba(0,0,0,.28)),
+    var(--ribbon);
+  box-shadow:inset 0 calc(var(--s)*-.02) calc(var(--s)*.04) rgba(0,0,0,.3),0 calc(var(--s)*.03) calc(var(--s)*.05) rgba(0,0,0,.35)}
+.mg-gifts .loop--l{left:calc(var(--s)*-.46);border-radius:58% 42% 12% 62%/62% 58% 30% 46%;transform-origin:100% 100%;transform:rotate(14deg)}
+.mg-gifts .loop--r{left:0;border-radius:42% 58% 62% 12%/58% 62% 46% 30%;transform-origin:0 100%;transform:rotate(-14deg)}
+.mg-gifts .loop--r{background:
+    radial-gradient(ellipse at 62% 26%,rgba(255,255,255,.6),rgba(255,255,255,0) 42%),
+    radial-gradient(ellipse 34% 26% at 46% 62%,rgba(0,0,0,.34) 0 55%,rgba(0,0,0,.12) 80%,transparent 100%),
+    linear-gradient(200deg,transparent 55%,rgba(0,0,0,.34)),
+    var(--ribbon)}
+.mg-gifts .knot{width:calc(var(--s)*.17);height:calc(var(--s)*.15);left:calc(var(--s)*-.085);top:calc(var(--s)*-.14);border-radius:38%;
+  background:radial-gradient(ellipse at 35% 28%,rgba(255,255,255,.6),transparent 55%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.3)),var(--ribbon);
+  box-shadow:0 calc(var(--s)*.02) calc(var(--s)*.04) rgba(0,0,0,.4)}
+
+/* ---- тінь на підлозі та промінь світла з коробки ---- */
+.mg-gifts .box__shadow{width:calc(var(--s)*2.3);height:calc(var(--s)*2.3);left:calc(var(--s)*-1.05);top:calc(var(--s)*-1.25);
+  transform:translateY(calc(var(--h)/2)) rotateX(90deg);
+  background:radial-gradient(closest-side,rgba(0,0,0,.78) 28%,rgba(0,0,0,.35) 52%,transparent 76%)}
+.mg-gifts .box__beam{width:calc(var(--s)*1.9);height:calc(var(--s)*1.7);left:calc(var(--s)*-.95);top:calc(var(--h)/-2 - var(--s)*1.7);
+  transform:rotateY(calc(var(--yaw)*-1));transform-origin:50% 100%;
+  background:linear-gradient(0deg,rgba(255,224,160,.85),rgba(255,215,161,.25) 45%,transparent 92%);
+  clip-path:polygon(30% 100%,70% 100%,100% 0,0 0);filter:blur(calc(var(--s)*.05));opacity:0;transition:opacity .6s .1s;pointer-events:none}
+
+/* ---- стани в картках подарунків ---- */
+.mg-gifts .gift__art .box{--w:clamp(150px,13vw,196px)}
+.mg-gifts .gift:not(.gift--open):hover .box__lid,.mg-gifts .gift:not(.gift--open) .gift__toggle:focus-visible .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.12)) rotateZ(-5deg)}
+.mg-gifts .gift--open .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.66)) translateX(calc(var(--s)*-.5)) rotateZ(-24deg) rotateX(14deg)}
+.mg-gifts .gift--open .f--inside::after{opacity:1}
+.mg-gifts .gift--open .box__beam{opacity:.95}
+.mg-gifts .gift--open .box__body{animation:mg-boxPop3d .6s var(--ease)}
+@keyframes mg-boxPop3d{0%{transform:scale3d(1,1,1)}35%{transform:scale3d(1.07,.92,1.07)}65%{transform:scale3d(.97,1.05,.97)}100%{transform:scale3d(1,1,1)}}
+
+/* ---- коробки першого екрана ---- */
+.mg-gifts .hero__art .hero__box--main{--w:clamp(200px,22vw,320px);--yaw:-32deg}
+.mg-gifts .hero__art .hero__box--back{--w:clamp(130px,14.5vw,210px);--yaw:-52deg;left:-7%;bottom:13%}
+.mg-gifts .hero__art .hero__box--front{--w:clamp(110px,12vw,176px);--yaw:-18deg;right:-5%;bottom:1%}
+.mg-gifts .hero__art .hero__box .box__lid{animation:mg-lidPeek3d 7s ease-in-out 3s infinite}
+.mg-gifts .hero__art .hero__box--back .box__lid{animation-delay:4.4s}
+.mg-gifts .hero__art .hero__box--front .box__lid{animation-delay:5.8s}
+@keyframes mg-lidPeek3d{0%,86%,100%{transform:translateY(var(--ly))}91%{transform:translateY(calc(var(--ly) - var(--s)*.16)) rotateZ(-6deg)}96%{transform:translateY(calc(var(--ly) - var(--s)*.04)) rotateZ(2deg)}}
+
+@media (max-width:1100px){.mg-gifts .gift__art .box{--w:clamp(150px,22vw,200px)}}
+@media (max-width:900px){
+  .mg-gifts .hero__art .hero__box--main{--w:clamp(180px,46vw,280px)}
+  .mg-gifts .hero__art .hero__box--back{--w:clamp(120px,30vw,180px)}
+  .mg-gifts .hero__art .hero__box--front{--w:clamp(100px,25vw,150px)}}
+@media (max-width:560px){.mg-gifts .gift__art .box{--w:clamp(124px,36vw,160px)}}
+@media (max-width:430px){.mg-gifts .gift__art .box{--w:168px}}
+@media (hover:none){.mg-gifts .gift:not(.gift--open):hover .box__lid{transform:translateY(var(--ly))}}
+@media (prefers-reduced-motion:reduce){.mg-gifts .box__scene{transform:rotateX(var(--pitch)) rotateY(var(--yaw))}}
