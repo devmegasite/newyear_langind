@@ -207,3 +207,10 @@
 .mg-gifts .combo__tile[aria-pressed="true"] .combo__icon{background:var(--link-color);border-color:var(--link-color);color:#fff}
 .mg-gifts .combo__value{font-size:clamp(24px,2.500vw,42px);margin-top:10px}
 @media (max-width:900px){.mg-gifts .combo__value{font-size:clamp(20px,5.400vw,30px)}}
+
+/* ---- перший екран вміщується по висоті на невисоких екранах ноутбуків ---- */
+@media (min-width:901px){
+  .mg-gifts .hero{padding-top:clamp(96px,min(15vw,14vh),190px);padding-bottom:clamp(40px,min(7vw,8vh),100px)}
+  .mg-gifts .hero h1{font-size:clamp(42px,min(calc(14px + 5.4vw),11.5vh),104px)}
+  .mg-gifts .hero__art{height:clamp(340px,min(42vw,68vh),640px)}
+}

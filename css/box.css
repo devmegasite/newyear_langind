@@ -50,7 +50,7 @@
 .mg-gifts .box__lid .f--right{transform:rotateY(90deg) translateZ(calc(var(--L)/2));--light:linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.42))}
 .mg-gifts .box__lid .f--left{transform:rotateY(-90deg) translateZ(calc(var(--L)/2));--light:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3))}
 .mg-gifts .box__lid .f--back{transform:rotateY(180deg) translateZ(calc(var(--L)/2));--light:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4))}
-.mg-gifts .box__lid .f--top{height:var(--L);top:calc(var(--L)/-2);transform:translateY(calc(var(--lh)/-2)) rotateX(90deg);backface-visibility:visible;
+.mg-gifts .box__lid .f--top{height:var(--L);top:calc(var(--L)/-2);transform:translateY(calc(var(--lh)/-2)) rotateX(90deg);backface-visibility:hidden;
   background:
     linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,0) 55%,rgba(0,0,0,.12)),
     radial-gradient(circle at 50% 50%,rgba(0,0,0,.35) 0 9%,transparent 22%),
@@ -90,7 +90,7 @@
 /* ---- стани в картках подарунків ---- */
 .mg-gifts .gift__art .box{--w:clamp(150px,13vw,196px)}
 .mg-gifts .gift:not(.gift--open):hover .box__lid,.mg-gifts .gift:not(.gift--open) .gift__toggle:focus-visible .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.12)) rotateZ(-5deg)}
-.mg-gifts .gift--open .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.66)) translateX(calc(var(--s)*-.5)) rotateZ(-24deg) rotateX(14deg)}
+.mg-gifts .gift--open .box__lid{transform:translateY(calc(var(--ly) - var(--s)*.7)) translateX(calc(var(--s)*-.42)) rotateZ(-22deg) rotateX(50deg)}
 .mg-gifts .gift--open .f--inside::after{opacity:1}
 .mg-gifts .gift--open .box__beam{opacity:.95}
 .mg-gifts .gift--open .box__body{animation:mg-boxPop3d .6s var(--ease)}
@@ -114,3 +114,10 @@
 @media (max-width:430px){.mg-gifts .gift__art .box{--w:168px}}
 @media (hover:none){.mg-gifts .gift:not(.gift--open):hover .box__lid{transform:translateY(var(--ly))}}
 @media (prefers-reduced-motion:reduce){.mg-gifts .box__scene{transform:rotateX(var(--pitch)) rotateY(var(--yaw))}}
+/* ---- внутрішні стінки кришки: видно, коли кришка піднята й нахилена ---- */
+.mg-gifts .box__lid .fi{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.5)),var(--paper);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.mg-gifts .box__lid .fi--front{transform:translateZ(calc(var(--L)/2 - .5px)) rotateY(180deg)}
+.mg-gifts .box__lid .fi--back{transform:rotateY(180deg) translateZ(calc(var(--L)/2 - .5px)) rotateY(180deg);background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.34)),var(--paper)}
+.mg-gifts .box__lid .fi--right{transform:rotateY(90deg) translateZ(calc(var(--L)/2 - .5px)) rotateY(180deg)}
+.mg-gifts .box__lid .fi--left{transform:rotateY(-90deg) translateZ(calc(var(--L)/2 - .5px)) rotateY(180deg);background:linear-gradient(rgba(0,0,0,.26),rgba(0,0,0,.42)),var(--paper)}
+.mg-gifts .box__lid .fi--top{height:var(--L);top:calc(var(--L)/-2);transform:translateY(calc(var(--lh)/-2 + .5px)) rotateX(-90deg);background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.36),rgba(0,0,0,.6)),var(--paper)}

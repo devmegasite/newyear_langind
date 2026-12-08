@@ -84,7 +84,7 @@
     '<i class="box__shadow"></i>' +
     '<span class="box__body"><i class="f f--right"></i><i class="f f--front"></i><i class="f f--inside"></i></span>' +
     '<i class="box__beam"></i>' +
-    '<span class="box__lid"><i class="f f--back"></i><i class="f f--left"></i><i class="f f--right"></i><i class="f f--front"></i><i class="f f--top"></i>' +
+    '<span class="box__lid"><i class="f f--back"></i><i class="f f--left"></i><i class="f f--right"></i><i class="f f--front"></i><i class="f f--top"></i><i class="f fi fi--back"></i><i class="f fi fi--left"></i><i class="f fi fi--right"></i><i class="f fi fi--front"></i><i class="f fi fi--top"></i>' +
     '<span class="box__bow"><i class="loop loop--l"></i><i class="loop loop--r"></i><i class="knot"></i></span></span>' +
     '</span>';
 
