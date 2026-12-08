@@ -61,8 +61,8 @@
   background:radial-gradient(circle,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/22px 22px;
   -webkit-mask-image:linear-gradient(180deg,transparent 20%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent 20%,#000 70%,transparent)}
 .mg-gifts .gift{background:linear-gradient(180deg,rgba(38,30,31,.92),rgba(22,22,22,.94));backdrop-filter:blur(4px)}
-.mg-gifts .gift::before{content:"";position:absolute;left:0;right:0;top:0;height:55%;pointer-events:none;
-  background:radial-gradient(70% 80% at 50% 78%,rgba(255,215,161,.14),transparent 70%)}
+.mg-gifts .gift::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(280px,25vw,380px);pointer-events:none;
+  background:radial-gradient(48% 44% at 50% 54%,rgba(255,215,161,.14),transparent 100%)}
 .mg-gifts .gift__num{position:absolute;left:0;top:0;z-index:2;padding:9px 12px;background:var(--link-color);color:#fff;font-weight:600;font-size:14px;line-height:1;letter-spacing:.04em;pointer-events:none}
 .mg-gifts .gift__num::after{content:".";}
 .mg-gifts .gift__art{padding-top:6px}
