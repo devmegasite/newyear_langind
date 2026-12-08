@@ -121,3 +121,10 @@
 .mg-gifts .box__lid .fi--right{transform:rotateY(90deg) translateZ(calc(var(--L)/2 - .5px)) rotateY(180deg)}
 .mg-gifts .box__lid .fi--left{transform:rotateY(-90deg) translateZ(calc(var(--L)/2 - .5px)) rotateY(180deg);background:linear-gradient(rgba(0,0,0,.26),rgba(0,0,0,.42)),var(--paper)}
 .mg-gifts .box__lid .fi--top{height:var(--L);top:calc(var(--L)/-2);transform:translateY(calc(var(--lh)/-2 + .5px)) rotateX(-90deg);background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.36),rgba(0,0,0,.6)),var(--paper)}
+
+/* ---- стики граней: без темних «щілин» ---- */
+/* внутрішні стінки кришки існують лише у відкритому стані — у закритому вони просвічували крізь стики */
+.mg-gifts .box__lid .fi{visibility:hidden;transition:visibility 0s .75s}
+.mg-gifts .gift--open .box__lid .fi{visibility:visible;transition-delay:0s}
+/* зовнішні грані трохи перекривають одна одну кольором паперу */
+.mg-gifts .box__lid .f:not(.fi),.mg-gifts .box__body .f--front,.mg-gifts .box__body .f--right{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 0 0 .7px var(--paper)}
