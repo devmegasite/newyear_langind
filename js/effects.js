@@ -21,6 +21,8 @@
   var saved = lsGet('mg_snow');
   var snowOn = saved ? saved === 'on' : !reduced.matches;
 
+  var BAND_ALPHA = [0.3, 0.45, 0.65, 0.85];
+
   function makeFlake(fromTop) {
     var depth = Math.random();                    // 0 — далеко, 1 — близько
     return {
@@ -31,19 +33,19 @@
       sway: 6 + Math.random() * 16,
       phase: Math.random() * Math.PI * 2,
       speed: 0.4 + Math.random() * 0.9,
-      alpha: 0.25 + depth * 0.6,
+      band: Math.min(3, Math.floor(depth * 4)),   // 4 рівні прозорості — малюємо чотирма заливками
       depth: depth,
       px: 0, py: 0                                // поштовх від курсора
     };
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1;                                      // сніжинки й так м'які: подвійна роздільність лише вчетверо збільшує полотно
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var want = W < 600 ? Math.max(18, Math.round(W * H / 15000))   // на телефоні снігу менше, щоб не заважав читати
-      : Math.max(36, Math.min(150, Math.round(W * H / 9000)));
+      : Math.max(36, Math.min(110, Math.round(W * H / 11000)));
     while (flakes.length < want) flakes.push(makeFlake(false));
     flakes.length = want;
   }
@@ -73,9 +75,16 @@
 
       if (f.y > H + 12) { flakes[i] = makeFlake(true); continue; }
       if (f.x < -12) f.x = W + 10; else if (f.x > W + 12) f.x = -10;
-      ctx.globalAlpha = f.alpha;
+    }
+    for (var b = 0; b < 4; b++) {
+      ctx.globalAlpha = BAND_ALPHA[b];
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      for (var j = 0; j < flakes.length; j++) {
+        var s = flakes[j];
+        if (s.band !== b) continue;
+        ctx.moveTo(s.x + s.r, s.y);
+        ctx.arc(s.x, s.y, s.r, 0, 6.2832);
+      }
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -135,6 +144,14 @@
     revealEls.forEach(function (n) { io.observe(n); });
   } else {
     revealEls.forEach(function (n) { n.classList.add('is-in'); });
+  }
+
+  /* ================= Анімації поза екраном — на паузі ================= */
+  if ('IntersectionObserver' in window) {
+    var offIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('is-off', !en.isIntersecting); });
+    }, { rootMargin: '120px 0px' });
+    $$('#mg-gifts > section, #mg-gifts > .marquee').forEach(function (n) { offIo.observe(n); });
   }
 
   /* ================= Паралакс першого екрана ================= */

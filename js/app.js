@@ -92,7 +92,7 @@
   /* Ялинка (SVG): яруси хвої, гірлянди з вогниками, кулі, зірка */
   var treeCount = 0;
   function treeSVG() {
-    var id = 'mgt' + (++treeCount), cx = 200, out = [];
+    var id = 'mgt' + (++treeCount), cx = 200, out = [], lights = [[], [], []];
     var tiers = [
       { top: 62, bot: 196, w: 80 },
       { top: 132, bot: 284, w: 116 },
@@ -136,7 +136,8 @@
         var u = k / count, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u;
         var x = (a * p0[0] + b * p1[0] + c * p2[0]).toFixed(1), y = (a * p0[1] + b * p1[1] + c * p2[1]).toFixed(1);
         var col = bulbs[(k + i) % 3], delay = ((k * 0.37 + i * 0.53) % 2.4).toFixed(2);
-        out.push('<g class="tree__light" style="animation-delay:-' + delay + 's"><circle cx="' + x + '" cy="' + y + '" r="10" fill="' + col + '" opacity=".22"/><circle cx="' + x + '" cy="' + y + '" r="3.8" fill="' + col + '"/></g>');
+        out.push('<circle cx="' + x + '" cy="' + y + '" r="3.8" fill="' + col + '" opacity=".28"/>');
+        lights[(k + i) % 3].push('<g><circle cx="' + x + '" cy="' + y + '" r="10" fill="' + col + '" opacity=".22"/><circle cx="' + x + '" cy="' + y + '" r="3.8" fill="' + col + '"/></g>');
       }
     }
     [[158, 236, 10, 'r'], [246, 262, 9, 'o'], [128, 322, 11, 'w'], [228, 342, 11, 'r'], [286, 352, 9, 'o'],
@@ -149,8 +150,15 @@
       var rad = s % 2 ? 13 : 31, ang = -Math.PI / 2 + s * Math.PI / 5;
       pts.push((200 + rad * Math.cos(ang)).toFixed(1) + ',' + (50 + rad * Math.sin(ang)).toFixed(1));
     }
-    out.push('<g class="tree__star"><circle cx="200" cy="50" r="62" fill="url(#' + id + 'h)"/><polygon points="' + pts.join(' ') + '" fill="url(#' + id + 'o)" stroke="#fff3cf" stroke-width="1"/></g>');
+    var star = ('<g><circle cx="200" cy="50" r="62" fill="url(#' + id + 'h)"/><polygon points="' + pts.join(' ') + '" fill="url(#' + id + 'o)" stroke="#fff3cf" stroke-width="1"/></g>');
     out.push('</svg>');
+    /* вогники блимають трьома групами: кожна група — окремий шар, у якого змінюється лише прозорість,
+       тож браузер не перемальовує ялинку щокадру */
+    var open = '<svg viewBox="0 0 400 540" aria-hidden="true" focusable="false" class="';
+    lights.forEach(function (group, n) {
+      out.push(open + 'tree__lights tree__lights--' + (n + 1) + '">' + group.join('') + '</svg>');
+    });
+    out.push(open + 'tree__star">' + star + '</svg>');
     return out.join('');
   }
 

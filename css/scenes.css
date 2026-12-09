@@ -174,8 +174,12 @@
 /* ---------- Ялинка ---------- */
 .mg-gifts .tree{position:absolute;display:block;aspect-ratio:400/540;pointer-events:none}
 .mg-gifts .tree svg{display:block;width:100%;height:100%;overflow:visible}
-.mg-gifts .tree__light{animation:mg-bulb 2.4s ease-in-out infinite}
-.mg-gifts .tree__star{transform-box:fill-box;transform-origin:center;animation:mg-starPulse 3.2s ease-in-out infinite}
+.mg-gifts .tree{isolation:isolate}
+.mg-gifts .tree .tree__lights,.mg-gifts .tree .tree__star{position:absolute;left:0;top:0;will-change:opacity}
+.mg-gifts .tree__lights{animation:mg-bulb 2.4s ease-in-out infinite}
+.mg-gifts .tree__lights--2{animation-delay:-.8s}
+.mg-gifts .tree__lights--3{animation-delay:-1.6s}
+.mg-gifts .tree__star{transform-origin:50% 9.26%;animation:mg-starPulse 3.2s ease-in-out infinite}
 @keyframes mg-bulb{0%,100%{opacity:1}50%{opacity:.22}}
 @keyframes mg-starPulse{0%,100%{scale:1;opacity:1}50%{scale:1.1;opacity:.82}}
 
@@ -254,3 +258,17 @@
 .mg-gifts .gifts__grid--measure,.mg-gifts .gifts__grid--measure *{transition:none!important}
 .mg-gifts .gift--open .gift__content:not([hidden]){flex:1;display:flex;flex-direction:column}
 .mg-gifts .gift--open .gift__actions{margin-top:auto;padding-top:20px}
+
+/* ================= Швидкодія ================= */
+/* розмиття фону під напівпрозорими плитками змушує браузер щокадру перераховувати великі області — прибрано */
+.mg-gifts .gift,.mg-gifts .combo__tile,.mg-gifts .request__panel{backdrop-filter:none}
+.mg-gifts .request__panel{background:rgba(22,22,22,.95)}
+/* вогники першого екрана: м'який градієнт замість filter:blur */
+.mg-gifts .hero__lights i{filter:none;width:calc(var(--d,8px)*2);height:calc(var(--d,8px)*2);background:radial-gradient(closest-side,var(--warm),transparent)}
+/* промінь із коробки розмиваємо лише коли його видно */
+.mg-gifts .box__beam{filter:none}
+.mg-gifts .gift--open .box__beam,.mg-gifts .request.has-gifts .request__box--main .box__beam{filter:blur(calc(var(--s)*.05))}
+/* усе, що поза екраном, не анімується */
+.mg-gifts .is-off,.mg-gifts .is-off *,.mg-gifts .is-off *::before,.mg-gifts .is-off *::after{animation-play-state:paused!important}
+/* нижні блоки не рендеряться, доки до них не дійшла прокрутка */
+.mg-gifts .faq,.mg-gifts .terms{content-visibility:auto;contain-intrinsic-size:auto 700px}
