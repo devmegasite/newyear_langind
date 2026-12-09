@@ -16,7 +16,7 @@
      data-target         CSS-селектор блоку-банера, напр. ".main_banner"
      data-place          left | right | top — зліва від кнопки, справа від кнопки, справа вгорі
      data-pos            точне положення замість data-place, напр. "left:8%;bottom:14%"
-   На десктопі (від 1100px) поруч із коробкою завжди видно текст, на менших екранах — лише коробка.
+   Текст поруч із коробкою видно завжди; на екранах до 1100px він компактніший.
 */
 (function () {
   'use strict';
@@ -160,7 +160,8 @@
     '.w--banner .link:hover .tip,.w--banner .link:focus-visible .tip{background:#111;border-color:rgba(255,215,161,.55);border-left-color:#FD0037}',
     '@media (min-width:1100px){.w--banner .stage{width:130px;height:140px}.w--banner .box{--w:122px}}',
     '@media (max-width:1099px){',
-    '  .w--banner .tip{display:none}',
+    '  .w--banner .tip{max-width:min(190px,calc(100vw - 140px))}',
+    '  .w--right .link{flex-direction:row}.w--right .tip{margin:0 2px 0 0}',
     '  .w.w--left{left:4%;bottom:5%}.w.w--right{left:auto;right:4%;bottom:5%}.w.w--top{right:4%;top:17%}}',
 
     '@keyframes in{from{opacity:0;translate:0 40px;scale:.5}}',
