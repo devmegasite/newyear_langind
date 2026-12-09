@@ -248,3 +248,8 @@
 @media (max-width:560px){
   .mg-gifts .hero__orbits,.mg-gifts .hero__lights{display:none}
 }
+
+/* ---- відкриті картки подарунків однієї висоти в ряду, кнопки на одній лінії ---- */
+.mg-gifts .gift--open{align-self:stretch}
+.mg-gifts .gift--open .gift__content:not([hidden]){flex:1;display:flex;flex-direction:column}
+.mg-gifts .gift--open .gift__actions{margin-top:auto;padding-top:20px}
