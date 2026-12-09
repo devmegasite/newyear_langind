@@ -1,44 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Акційні вставки для основного сайту — Megasite Business Gifts 2027</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/preview-shell.css">
-  <link rel="stylesheet" href="promo.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Віджет-коробка для основного сайту — Megasite Business Gifts 2027</title>
   <style>
-    .demo{padding:48px 0 80px}
-    .demo h1{font-size:32px;margin-bottom:8px}
-    .demo h2{font-size:20px;margin:40px 0 14px;color:rgba(255,255,255,.7);font-weight:500}
-    .demo p{color:rgba(255,255,255,.6);font-size:16px}
-    .demo__stack{display:grid;gap:12px}
+    @font-face{font-family:Gilroy;src:url(../fonts/Gilroy-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Gilroy;src:url(../fonts/Gilroy-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Gilroy,Arial,sans-serif;line-height:1.5;color:#111;background:#fff}
+    .dark{background:#111;color:#fff}
+    section{padding:clamp(48px,8vw,110px) clamp(16px,5vw,80px);min-height:70vh}
+    h1{margin:0 0 16px;font-weight:600;font-size:clamp(28px,4vw,52px);line-height:1.1}
+    h2{margin:0 0 12px;font-weight:600;font-size:clamp(22px,2.6vw,34px)}
+    p,li{max-width:46em;font-size:17px}
+    .dark p,.dark li{color:rgba(255,255,255,.8)}
+    code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+    pre{max-width:100%;overflow:auto;padding:18px 20px;background:#1b1b1b;color:#f4f1ea;border-left:3px solid #FD0037}
+    code{padding:1px 5px;background:rgba(127,127,127,.18)}
+    pre code{padding:0;background:none}
+    button{margin-top:8px;padding:12px 18px;border:0;background:#FD0037;color:#fff;font:600 14px Gilroy,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
   </style>
 </head>
 <body>
-  <main class="demo mg-gifts">
-    <div class="container container--narrow">
-      <h1>Вставки для основного сайту</h1>
-      <p>Демо п. 9 ТЗ. Вставки самі зникають після 15.01.2027. Мова — з атрибута lang сторінки або data-lang.</p>
-
-      <h2>Головна — банер (UA)</h2>
-      <div class="mg-promo" data-mg-promo="banner" hidden></div>
-
-      <h2>Головна — банер (RU)</h2>
-      <div class="mg-promo" data-mg-promo="banner" data-lang="ru" hidden></div>
-
-      <h2>Сторінки послуг — компактні плашки</h2>
-      <div class="demo__stack">
-        <div class="mg-promo" data-mg-promo="plaque" data-gift="dev" hidden></div>
-        <div class="mg-promo" data-mg-promo="plaque" data-gift="ai" hidden></div>
-        <div class="mg-promo" data-mg-promo="plaque" data-gift="design" hidden></div>
-        <div class="mg-promo" data-mg-promo="plaque" data-gift="ads" data-lang="ru" hidden></div>
-      </div>
-    </div>
-  </main>
-  <script src="../js/config.js"></script>
-  <script src="../js/i18n.js"></script>
-  <script src="promo.js"></script>
+  <section class="dark">
+    <h1>Віджет-коробка</h1>
+    <p>Це демо-сторінка: так віджет виглядатиме на сторінках megasite.ua. Він закріплений у правому нижньому куті —
+       коробка раз на кілька секунд здригається, кришка підстрибує. Наведіть на неї курсор.</p>
+    <ul>
+      <li>клік веде на лендинг акції (тут — на сторінку рівнем вище);</li>
+      <li>хрестик ховає віджет до кінця сесії;</li>
+      <li>після 15.01.2027 віджет не показується;</li>
+      <li>на самому лендингу віджет не з'являється.</li>
+    </ul>
+    <button type="button" id="reset">Показати віджет знову</button>
+  </section>
+  <section>
+    <h2>На світлому тлі</h2>
+    <p>Прокрутіть сюди, щоб побачити віджет на білому фоні.</p>
+    <h2 style="margin-top:40px">Підключення</h2>
+    <pre><code>&lt;script src="/path/gift-widget.js" defer
+        data-url-ua="/gifts-2027/"
+        data-url-ru="/ru/gifts-2027/"&gt;&lt;/script&gt;</code></pre>
+    <p>Необов'язково: <code>data-lang</code>, <code>data-end</code>, <code>data-right</code> / <code>data-bottom</code>
+       (відступи в px, якщо в куті вже стоїть чат).</p>
+  </section>
+  <script>
+    document.getElementById('reset').addEventListener('click', function () {
+      try { sessionStorage.removeItem('mgw_closed'); sessionStorage.removeItem('mgw_tip'); } catch (e) {}
+      location.reload();
+    });
+  </script>
+  <script src="gift-widget.js" defer data-url="../"></script>
 </body>
 </html>
