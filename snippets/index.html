@@ -4,54 +4,116 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Віджет-коробка для основного сайту — Megasite Business Gifts 2027</title>
+  <title>Коробка на головному банері — Megasite Business Gifts 2027</title>
   <style>
     @font-face{font-family:Gilroy;src:url(../fonts/Gilroy-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Gilroy;src:url(../fonts/Gilroy-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
     @font-face{font-family:Gilroy;src:url(../fonts/Gilroy-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+    @font-face{font-family:Gilroy;src:url(../fonts/Gilroy-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
     *{box-sizing:border-box}
-    body{margin:0;font-family:Gilroy,Arial,sans-serif;line-height:1.5;color:#111;background:#fff}
-    .dark{background:#111;color:#fff}
-    section{padding:clamp(48px,8vw,110px) clamp(16px,5vw,80px);min-height:70vh}
-    h1{margin:0 0 16px;font-weight:600;font-size:clamp(28px,4vw,52px);line-height:1.1}
-    h2{margin:0 0 12px;font-weight:600;font-size:clamp(22px,2.6vw,34px)}
-    p,li{max-width:46em;font-size:17px}
-    .dark p,.dark li{color:rgba(255,255,255,.8)}
+    body{margin:0;font-family:Gilroy,Arial,sans-serif;line-height:1.5;color:#fff;background:#111}
+
+    /* ---- панель демо (не частина сайту) ---- */
+    .demo{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px clamp(12px,3vw,32px);background:#1d1d1f;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+    .demo b{font-weight:600;color:#ffd7a1}
+    .demo a{padding:7px 12px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;white-space:nowrap}
+    .demo a[aria-current]{background:#FD0037;border-color:#FD0037}
+
+    /* ---- копія головного банера megasite.ua (спрощена: замість відео — намальована планета) ---- */
+    .main_banner{position:relative;overflow:hidden;min-height:max(560px,calc(100vh - var(--demo,52px)));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 16px 110px;background:#111;text-align:center}
+    .ring{position:absolute;left:50%;top:-6%;translate:-50% -50%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+      background:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.4px) 0 0/5px 5px;
+      -webkit-mask:radial-gradient(closest-side,transparent 86%,#000 87% 99%,transparent 100%);mask:radial-gradient(closest-side,transparent 86%,#000 87% 99%,transparent 100%)}
+    .ring--1{width:max(118vw,1150px);opacity:.75}
+    .ring--2{width:max(142vw,1400px);opacity:.4}
+    .planet{position:absolute;left:50%;top:-4%;translate:-50% -50%;width:max(86vw,840px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+      background:
+        radial-gradient(circle at 44% 84%,rgba(255,170,60,.55) 0 1.2%,transparent 5%),
+        radial-gradient(circle at 56% 80%,rgba(255,150,40,.5) 0 1%,transparent 4.5%),
+        radial-gradient(circle at 62% 88%,rgba(255,190,90,.45) 0 1.4%,transparent 6%),
+        radial-gradient(circle at 36% 78%,rgba(255,160,50,.4) 0 .8%,transparent 4%),
+        radial-gradient(ellipse 30% 18% at 60% 82%,#5d5a45,transparent 75%),
+        radial-gradient(ellipse 22% 14% at 40% 80%,#4a4a3a,transparent 75%),
+        radial-gradient(circle at 50% 60%,#0d1620 55%,#05080c 70%);
+      box-shadow:inset 0 -6px 18px rgba(190,215,255,.55),0 0 60px rgba(120,160,220,.25)}
+    .hdr{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,3vw,34px) clamp(16px,13vw,260px)}
+    .hdr img{height:clamp(26px,3vw,44px)}
+    .hdr nav{display:flex;align-items:center;gap:clamp(8px,1vw,14px);font-weight:500;font-size:16px}
+    .hdr nav i{font-style:normal}.hdr nav i:first-child{color:#FD0037}
+    .hdr nav u{margin-left:clamp(10px,3vw,36px);padding:6px 0;border-block:2px solid #fff;text-decoration:none;font-weight:700;font-size:14px}
+    .main_banner h1{position:relative;margin:0;font-weight:500;font-size:clamp(34px,5.4vw,84px);line-height:1.08;letter-spacing:-.01em}
+    .main_banner h1 span{display:block}
+    .main_banner h1 span:nth-child(1){translate:6% 0}.main_banner h1 span:nth-child(2){translate:-12% 0}
+    .main_banner h1 span:nth-child(3){translate:10% 0;color:#FD0037}
+    .tags{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(10px,1.6vw,26px);margin:clamp(18px,2.4vw,34px) 0 clamp(22px,3vw,44px);padding:0;list-style:none;font-size:clamp(12px,1.15vw,18px);letter-spacing:.01em}
+    .tags li+li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:clamp(10px,1.6vw,26px);border-radius:50%;background:#FD0037;vertical-align:middle}
+    .cta{position:relative;display:inline-block;padding:clamp(16px,1.7vw,26px) clamp(34px,4.6vw,72px);background:#FD0037;color:#fff;font-weight:700;font-size:clamp(13px,1vw,16px);text-transform:uppercase;text-decoration:none}
+    .award{position:absolute;right:clamp(16px,9vw,170px);bottom:clamp(90px,11vw,140px);width:clamp(64px,6.6vw,100px);aspect-ratio:1;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-weight:700;font-size:clamp(9px,.8vw,12px);line-height:1.1;background:#111}
+    .fab{position:fixed;right:clamp(10px,3vw,46px);z-index:40;width:clamp(44px,3.4vw,52px);aspect-ratio:1;border-radius:50%;background:#FD0037;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+    .fab--1{bottom:84px}.fab--2{bottom:24px}
+    @media (max-width:700px){.award{display:none}.main_banner h1 span{translate:none!important}}
+
+    .info{padding:clamp(40px,6vw,90px) clamp(16px,5vw,80px);background:#fff;color:#111}
+    .info h2{margin:0 0 12px;font-weight:600;font-size:clamp(22px,2.6vw,34px)}
+    .info p,.info li{max-width:48em;font-size:17px}
     code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
     pre{max-width:100%;overflow:auto;padding:18px 20px;background:#1b1b1b;color:#f4f1ea;border-left:3px solid #FD0037}
     code{padding:1px 5px;background:rgba(127,127,127,.18)}
     pre code{padding:0;background:none}
-    button{margin-top:8px;padding:12px 18px;border:0;background:#FD0037;color:#fff;font:600 14px Gilroy,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
   </style>
 </head>
 <body>
-  <section class="dark">
-    <h1>Віджет-коробка</h1>
-    <p>Це демо-сторінка: так віджет виглядатиме на сторінках megasite.ua. Він закріплений у правому нижньому куті —
-       коробка раз на кілька секунд здригається, кришка підстрибує. Наведіть на неї курсор.</p>
+  <div class="demo">
+    <b>Демо:</b> де поставити коробку
+    <a href="?place=left" data-place="left">Зліва від кнопки</a>
+    <a href="?place=right" data-place="right">Справа від кнопки</a>
+    <a href="?place=top" data-place="top">Справа вгорі</a>
+    <a href="?place=corner" data-place="corner">У куті екрана (старий варіант)</a>
+  </div>
+
+  <section class="main_banner">
+    <div class="ring ring--2"></div><div class="ring ring--1"></div><div class="planet"></div>
+    <div class="hdr"><img src="../img/logo.svg" alt="Megasite"><nav><i>UA</i><i>RU</i><i>EN</i><u>MENU</u></nav></div>
+    <h1><span>Перетворюємо</span><span>бізнес-завдання на</span><span>цифрові рішення</span></h1>
+    <ul class="tags"><li>WEB DEVELOPMENT</li><li>AI</li><li>AUTOMATION</li><li>CRM</li><li>MOBILE</li><li>DIGITAL GROWTH</li></ul>
+    <a class="cta" href="#">Залишити заявку</a>
+    <div class="award">ВЕБ-<br>СТУДІЯ<br>РОКУ</div>
+  </section>
+  <i class="fab fab--1"></i><i class="fab fab--2"></i>
+
+  <section class="info">
+    <h2>Як це працює</h2>
     <ul>
-      <li>клік веде на лендинг акції (тут — на сторінку рівнем вище);</li>
-      <li>хрестик ховає віджет до кінця сесії;</li>
-      <li>після 15.01.2027 віджет не показується;</li>
-      <li>на самому лендингу віджет не з'являється.</li>
+      <li>коробка стоїть усередині головного банера і прокручується разом із ним;</li>
+      <li>на десктопі (від 1100px) поруч завжди видно текст, на планшеті й телефоні — лише коробка;</li>
+      <li>кожні ~3 секунди коробка трясеться, кришка підстрибує; при наведенні кришка злітає, з коробки б'є світло;</li>
+      <li>клік веде на лендинг акції; після 15.01.2027 коробка зникає сама.</li>
     </ul>
-    <button type="button" id="reset">Показати віджет знову</button>
+    <h2 style="margin-top:36px">Підключення</h2>
+    <pre><code id="code"></code></pre>
+    <p><code>data-target</code> — селектор блоку банера на сайті. Точне положення можна задати вручну:
+       <code>data-pos="left:8%;bottom:14%"</code>.</p>
   </section>
-  <section>
-    <h2>На світлому тлі</h2>
-    <p>Прокрутіть сюди, щоб побачити віджет на білому фоні.</p>
-    <h2 style="margin-top:40px">Підключення</h2>
-    <pre><code>&lt;script src="/path/gift-widget.js" defer
-        data-url-ua="/gifts-2027/"
-        data-url-ru="/ru/gifts-2027/"&gt;&lt;/script&gt;</code></pre>
-    <p>Необов'язково: <code>data-lang</code>, <code>data-end</code>, <code>data-right</code> / <code>data-bottom</code>
-       (відступи в px, якщо в куті вже стоїть чат).</p>
-  </section>
+
   <script>
-    document.getElementById('reset').addEventListener('click', function () {
+    (function () {
+      document.documentElement.style.setProperty('--demo', document.querySelector('.demo').offsetHeight + 'px');
+      var place = (new URLSearchParams(location.search).get('place')) || 'left';
+      if (['left', 'right', 'top', 'corner'].indexOf(place) < 0) place = 'left';
+      document.querySelectorAll('.demo a').forEach(function (a) {
+        if (a.dataset.place === place) a.setAttribute('aria-current', 'true');
+      });
       try { sessionStorage.removeItem('mgw_closed'); sessionStorage.removeItem('mgw_tip'); } catch (e) {}
-      location.reload();
-    });
+      var s = document.createElement('script');
+      s.src = 'gift-widget.js';
+      s.dataset.url = '../';
+      if (place !== 'corner') { s.dataset.target = '.main_banner'; s.dataset.place = place; }
+      else { s.dataset.bottom = '150'; }
+      document.body.appendChild(s);
+      document.getElementById('code').textContent = place === 'corner'
+        ? '<script src="/path/gift-widget.js" defer\n        data-url-ua="/gifts-2027/" data-url-ru="/ru/gifts-2027/"\n        data-bottom="150"><\/script>'
+        : '<script src="/path/gift-widget.js" defer\n        data-url-ua="/gifts-2027/" data-url-ru="/ru/gifts-2027/"\n        data-target=".main_banner" data-place="' + place + '"><\/script>';
+    })();
   </script>
-  <script src="gift-widget.js" defer data-url="../"></script>
 </body>
 </html>

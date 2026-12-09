@@ -11,6 +11,12 @@
      data-lang           ua | ru (за замовчуванням — з <html lang> або з /ru/ в адресі)
      data-end            дата завершення акції, ISO (за замовчуванням 15.01.2027 23:59 Київ)
      data-right / data-bottom   відступи від країв, px (за замовчуванням 20) — якщо в куті вже є чат
+
+   Режим «у банері» — коробка стоїть усередині блоку (головний банер), а не висить у куті екрана:
+     data-target         CSS-селектор блоку-банера, напр. ".main_banner"
+     data-place          left | right | top — зліва від кнопки, справа від кнопки, справа вгорі
+     data-pos            точне положення замість data-place, напр. "left:8%;bottom:14%"
+   На десктопі (від 1100px) поруч із коробкою завжди видно текст, на менших екранах — лише коробка.
 */
 (function () {
   'use strict';
@@ -29,7 +35,6 @@
       window.sessionStorage.setItem(key, val);
     } catch (e) { return null; }
   }
-  if (store('mgw_closed')) return;                                // користувач закрив віджет у цій сесії
 
   var htmlLang = (document.documentElement.lang || '').toLowerCase();
   var lang = (cfg.lang || '').toLowerCase();
@@ -145,6 +150,19 @@
     '.link:hover .sparks i,.link:focus-visible .sparks i{animation:spark 1.25s ease-out infinite}',
     '.link:active .stage{scale:1.02}',
 
+    /* ---- режим «у банері» ---- */
+    '.w.w--banner{position:absolute;right:auto;bottom:auto;z-index:auto;pointer-events:auto}',
+    '.w.w--left{left:9%;bottom:11%}.w.w--right{left:62%;bottom:11%}.w.w--top{right:5%;top:23%}',
+    '.w--banner .link{display:flex;align-items:center;flex-direction:row-reverse}',
+    '.w--top .link{flex-direction:row}',
+    '.w--banner .tip{position:static;margin:0 0 0 2px;max-width:200px;opacity:1;translate:none;background:rgba(17,17,17,.86);backdrop-filter:blur(6px);transition:border-color .3s,background-color .3s}',
+    '.w--top .tip{margin:0 2px 0 0}',
+    '.w--banner .link:hover .tip,.w--banner .link:focus-visible .tip{background:#111;border-color:rgba(255,215,161,.55);border-left-color:#FD0037}',
+    '@media (min-width:1100px){.w--banner .stage{width:130px;height:140px}.w--banner .box{--w:122px}}',
+    '@media (max-width:1099px){',
+    '  .w--banner .tip{display:none}',
+    '  .w.w--left{left:4%;bottom:5%}.w.w--right{left:auto;right:4%;bottom:5%}.w.w--top{right:4%;top:17%}}',
+
     '@keyframes in{from{opacity:0;translate:0 40px;scale:.5}}',
     '@keyframes halo{0%,100%{opacity:.7;scale:.92}50%{opacity:1;scale:1.06}}',
     /* коробка здригається, кришка підстрибує — кожні ~3 секунди, з-під кришки блимає світло */
@@ -177,19 +195,31 @@
 
   function mount() {
     if (document.getElementById('mg-gifts')) return;              // на самому лендингу віджет не потрібен
+    var banner = !!cfg.target;
+    var target = banner ? document.querySelector(cfg.target) : document.body;
+    if (!target) return;                                          // на цій сторінці банера немає
+    if (!banner && store('mgw_closed')) return;                   // користувач закрив віджет у цій сесії
     var host = document.createElement('div');
     host.id = 'mg-gift-widget';
+    if (banner) {
+      if (window.getComputedStyle(target).position === 'static') target.style.position = 'relative';
+      host.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:' + (parseInt(cfg.z, 10) || 5);
+    }
     var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
-    var pos = (cfg.right ? '--r:' + parseFloat(cfg.right) + 'px;' : '') + (cfg.bottom ? '--b:' + parseFloat(cfg.bottom) + 'px;' : '');
+    var place = { left: 'left', right: 'right', top: 'top' }[cfg.place] || 'left';
+    var pos = banner
+      ? (cfg.pos ? 'left:auto;right:auto;top:auto;bottom:auto;' + String(cfg.pos).replace(/[^a-z0-9%:;.,()\s-]/gi, '') : '')
+      : (cfg.right ? '--r:' + parseFloat(cfg.right) + 'px;' : '') + (cfg.bottom ? '--b:' + parseFloat(cfg.bottom) + 'px;' : '');
     root.innerHTML = '<style>' + CSS + '</style>' +
-      '<div class="w" style="' + pos + '">' +
+      '<div class="w' + (banner ? ' w--banner w--' + place : '') + '" style="' + pos + '">' +
       '<a class="link" href="' + esc(url) + '" aria-label="' + esc(T.aria) + '">' +
       '<span class="tip" aria-hidden="true"><b>' + esc(T.title) + '</b><span>' + esc(T.text) + '</span><em>' + esc(T.cta) + '</em></span>' +
       '<span class="stage" aria-hidden="true"><span class="halo"></span>' + BOX + '<span class="sparks"><i></i><i></i><i></i><i></i><i></i></span></span>' +
       '</a>' +
-      '<button class="close" type="button" aria-label="' + esc(T.close) + '"></button>' +
+      (banner ? '' : '<button class="close" type="button" aria-label="' + esc(T.close) + '"></button>') +
       '</div>';
-    document.body.appendChild(host);
+    target.appendChild(host);
+    if (banner) return;
 
     var w = root.querySelector('.w');
     root.querySelector('.close').addEventListener('click', function () {
