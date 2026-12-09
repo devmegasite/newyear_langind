@@ -258,6 +258,33 @@
     updateCta();
   }
 
+  /* Усі відкриті картки мають висоту найвищої з можливих (відкрита й додана) —
+     тож картка не змінює розмір залежно від того, які ще відкрито. */
+  function equalizeGifts() {
+    if (!grid) return;
+    grid.style.removeProperty('--gift-open-h');
+    if (window.getComputedStyle(grid).gridTemplateColumns.split(' ').length < 2) return;   // в одну колонку вирівнювати нічого
+    grid.classList.add('gifts__grid--measure');
+    var max = 0;
+    $$('.gift', grid).forEach(function (li) {
+      var id = li.dataset.gift, wasOpen = !!state.opened[id], wasOn = !!state.selected[id];
+      state.opened[id] = true; state.selected[id] = true;
+      renderGift(li);
+      max = Math.max(max, li.offsetHeight);
+      state.opened[id] = wasOpen; state.selected[id] = wasOn;
+      if (!wasOpen) delete state.opened[id];
+      if (!wasOn) delete state.selected[id];
+      renderGift(li);
+    });
+    void grid.offsetHeight;
+    grid.classList.remove('gifts__grid--measure');
+    if (max) grid.style.setProperty('--gift-open-h', Math.ceil(max) + 'px');
+  }
+  var eqTimer;
+  window.addEventListener('resize', function () { clearTimeout(eqTimer); eqTimer = setTimeout(equalizeGifts, 150); });
+  window.addEventListener('load', equalizeGifts);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeGifts);
+
   function setSelected(id, on, focusAfter) {
     if (on) state.selected[id] = true; else delete state.selected[id];
     sset('sessionStorage', 'mg_gifts', JSON.stringify(selectedIds()));
@@ -463,6 +490,7 @@
     $$('.lang__link').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false'); });
     $('.terms').setAttribute('aria-label', t('terms.title'));
     renderAllGifts();
+    equalizeGifts();
     renderFaq();
     renderTerms();
     var err = $('#form-error');
